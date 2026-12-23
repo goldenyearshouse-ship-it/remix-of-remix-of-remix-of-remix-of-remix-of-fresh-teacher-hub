@@ -3,7 +3,7 @@ import type { Game } from "./games";
 // No popups or top navigation: third-party games cannot take visitors off the portal.
 export const GAME_FRAME_SANDBOX = "allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock";
 
-// Eligible games load immediately when their page opens, without a portal play gate.
+// The address an eligible game is framed from; the page loads it only after the visitor taps Play.
 export function getGameFrameUrl(game: Pick<Game, "provider" | "embedUrl">): string | null {
   return canEmbedGame(game) ? game.embedUrl : null;
 }
