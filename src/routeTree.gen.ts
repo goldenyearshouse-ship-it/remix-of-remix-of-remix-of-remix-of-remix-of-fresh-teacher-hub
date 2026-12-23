@@ -62,6 +62,7 @@ import { Route as GamesTagsWinterRouteImport } from './routes/games.tags.winter'
 import { Route as RadioArtistArtistIdRouteImport } from './routes/radio.artist.$artistId'
 import { Route as RadioGenresKadongoKamuRouteImport } from './routes/radio.genres_.kadongo-kamu'
 import { Route as RadioMixMixIdRouteImport } from './routes/radio.mix.$mixId'
+import { Route as ApiPublicSongFileNameRouteImport } from './routes/api.public.song-file.$name'
 import { Route as ApiPublicTestDocumentNameRouteImport } from './routes/api/public/test-document_.$name'
 import { Route as RadioSongArtistIdSongIdRouteImport } from './routes/radio.song.$artistId.$songId'
 
@@ -330,6 +331,11 @@ const RadioMixMixIdRoute = RadioMixMixIdRouteImport.update({
   path: '/mix/$mixId',
   getParentRoute: () => RadioRoute,
 } as any)
+const ApiPublicSongFileNameRoute = ApiPublicSongFileNameRouteImport.update({
+  id: '/api/public/song-file/$name',
+  path: '/api/public/song-file/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTestDocumentNameRoute =
   ApiPublicTestDocumentNameRouteImport.update({
     id: '/api/public/test-document_/$name',
@@ -396,6 +402,7 @@ export interface FileRoutesByFullPath {
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
   '/radio/genres/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
   '/radio/mix/$mixId': typeof RadioMixMixIdRoute
+  '/api/public/song-file/$name': typeof ApiPublicSongFileNameRoute
   '/api/public/test-document/$name': typeof ApiPublicTestDocumentNameRoute
   '/radio/song/$artistId/$songId': typeof RadioSongArtistIdSongIdRoute
 }
@@ -450,6 +457,7 @@ export interface FileRoutesByTo {
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
   '/radio/genres/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
   '/radio/mix/$mixId': typeof RadioMixMixIdRoute
+  '/api/public/song-file/$name': typeof ApiPublicSongFileNameRoute
   '/api/public/test-document/$name': typeof ApiPublicTestDocumentNameRoute
   '/radio/song/$artistId/$songId': typeof RadioSongArtistIdSongIdRoute
 }
@@ -508,6 +516,7 @@ export interface FileRoutesById {
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
   '/radio/genres_/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
   '/radio/mix/$mixId': typeof RadioMixMixIdRoute
+  '/api/public/song-file/$name': typeof ApiPublicSongFileNameRoute
   '/api/public/test-document_/$name': typeof ApiPublicTestDocumentNameRoute
   '/radio/song/$artistId/$songId': typeof RadioSongArtistIdSongIdRoute
 }
@@ -567,6 +576,7 @@ export interface FileRouteTypes {
     | '/radio/artist/$artistId'
     | '/radio/genres/kadongo-kamu'
     | '/radio/mix/$mixId'
+    | '/api/public/song-file/$name'
     | '/api/public/test-document/$name'
     | '/radio/song/$artistId/$songId'
   fileRoutesByTo: FileRoutesByTo
@@ -621,6 +631,7 @@ export interface FileRouteTypes {
     | '/radio/artist/$artistId'
     | '/radio/genres/kadongo-kamu'
     | '/radio/mix/$mixId'
+    | '/api/public/song-file/$name'
     | '/api/public/test-document/$name'
     | '/radio/song/$artistId/$songId'
   id:
@@ -678,6 +689,7 @@ export interface FileRouteTypes {
     | '/radio/artist/$artistId'
     | '/radio/genres_/kadongo-kamu'
     | '/radio/mix/$mixId'
+    | '/api/public/song-file/$name'
     | '/api/public/test-document_/$name'
     | '/radio/song/$artistId/$songId'
   fileRoutesById: FileRoutesById
@@ -700,6 +712,7 @@ export interface RootRouteChildren {
   NewDocumentsCategoryRoute: typeof NewDocumentsCategoryRoute
   ApiPublicMovieDataRoute: typeof ApiPublicMovieDataRoute
   ApiPublicTestDocumentRoute: typeof ApiPublicTestDocumentRoute
+  ApiPublicSongFileNameRoute: typeof ApiPublicSongFileNameRoute
   ApiPublicTestDocumentNameRoute: typeof ApiPublicTestDocumentNameRoute
 }
 
@@ -1076,6 +1089,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RadioMixMixIdRouteImport
       parentRoute: typeof RadioRoute
     }
+    '/api/public/song-file/$name': {
+      id: '/api/public/song-file/$name'
+      path: '/api/public/song-file/$name'
+      fullPath: '/api/public/song-file/$name'
+      preLoaderRoute: typeof ApiPublicSongFileNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/test-document_/$name': {
       id: '/api/public/test-document_/$name'
       path: '/api/public/test-document/$name'
@@ -1211,6 +1231,7 @@ const rootRouteChildren: RootRouteChildren = {
   NewDocumentsCategoryRoute: NewDocumentsCategoryRoute,
   ApiPublicMovieDataRoute: ApiPublicMovieDataRoute,
   ApiPublicTestDocumentRoute: ApiPublicTestDocumentRoute,
+  ApiPublicSongFileNameRoute: ApiPublicSongFileNameRoute,
   ApiPublicTestDocumentNameRoute: ApiPublicTestDocumentNameRoute,
 }
 export const routeTree = rootRouteImport

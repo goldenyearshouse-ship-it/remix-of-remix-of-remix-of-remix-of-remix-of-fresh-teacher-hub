@@ -56,4 +56,6 @@
 
 - [x] Replace Library document, embedded-viewer, flipbook and song blob/iframe downloads with direct web links in browsers and Android WebView.
 - [x] Send Content-Disposition attachment from every named document download address while keeping plain preview addresses inline.
-- [ ] Verify focused tests, real browser downloads and the full app test suite.
+- [x] All 95 focused download tests pass; real PDF and MP3 downloads save successfully in desktop and Android-WebView-like Chromium, with valid contents and filenames.
+- [x] Run the full suite: 916 pass, 4 skipped; only the already-listed Fresh TV static education export test fails. Subsequent song attachment change passes its focused tests.
+- [ ] Confirm the native Android wrapper on a physical phone (waits on the owner's installed Android app); browser emulation cannot test its native DownloadManager.

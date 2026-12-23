@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { DownloadButton } from '@/components/music/DownloadButton';
 import { cloudflareSongUrl } from '@/lib/cloudflare-media';
 import { isDirectFileDownload, songDownloadUrls } from '@/lib/music/download';
+import { storedSongDownloadUrl } from '@/lib/music/song-file';
 import type { MusicTrack } from '@/lib/music/types';
 
 const howweAudio = 'https://www.howwe.ug/_fxs_/_upls_/_sngs_/nakupenda-1000voices-howwe-1545227742.mp3';
@@ -69,7 +70,7 @@ describe('song download button', () => {
     await waitFor(() => expect(clicked).toHaveLength(1));
     expect(fetch).toHaveBeenCalledWith(stored, { method: 'HEAD' });
     expect(clicked[0]?.download).toBe('Nakupenda.mp3');
-    expect(clicked[0]?.href).toBe(stored);
+    expect(clicked[0]?.href).toBe(new URL(storedSongDownloadUrl(stored!, 'Nakupenda.mp3'), window.location.href).href);
     expect(createObjectURL).not.toHaveBeenCalled();
     expect(document.querySelector('iframe')).toBeNull();
   });
@@ -96,7 +97,7 @@ describe('song download button', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Download Nakupenda' }));
 
     await waitFor(() => expect(clicked).toHaveLength(1));
-    expect(clicked[0]?.href).toBe(stored);
+    expect(clicked[0]?.href).toBe(new URL(storedSongDownloadUrl(stored!, 'Nakupenda.mp3'), window.location.href).href);
     expect(clicked[0]?.download).toBe('Nakupenda.mp3');
     expect(createObjectURL).not.toHaveBeenCalled();
   });

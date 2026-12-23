@@ -3,6 +3,7 @@ import { Download, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { isDirectFileDownload, songDownloadUrls } from '@/lib/music/download';
 import { downloadLink } from '@/lib/download-file';
+import { storedSongDownloadUrl } from '@/lib/music/song-file';
 import type { MusicTrack } from '@/lib/music/types';
 
 /** Hands a web address to the browser or Android download manager; never buffers the song. */
@@ -17,7 +18,7 @@ async function saveFile(urls: string[], title: string) {
         if (!probe.ok) continue;
       } catch { continue; }
     }
-    downloadLink(url, filename);
+    downloadLink(storedSongDownloadUrl(url, filename), filename);
     return;
   }
 }
