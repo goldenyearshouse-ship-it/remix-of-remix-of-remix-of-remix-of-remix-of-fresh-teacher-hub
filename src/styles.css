@@ -7,6 +7,7 @@
 @import "./styles/radio.css";
 @import "./styles/live-tv.css";
 @import "./styles/video-dock.css";
+@import "./styles/games/section.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -1127,7 +1128,7 @@ body { padding-bottom: var(--app-bottom-nav-height); }
 .whatsapp-chat a.africaVotesChat { bottom: var(--float-chat-bottom) !important; }
 .whatsapp-chat #africavotes-chat { bottom: calc(90px + var(--app-bottom-nav-height)) !important; }
 .scroll-top-button { right: 8px; bottom: var(--float-above-chat-bottom); }
-.app-bottom-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 2100; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: var(--app-bottom-nav-height); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(16px); border-top: 1px solid var(--border); color: var(--muted-foreground); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.app-bottom-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 2100; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: var(--app-bottom-nav-height); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(16px); border-top: 1px solid var(--border); color: var(--muted-foreground); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .app-bottom-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 600; line-height: 1.15; letter-spacing: .01em; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .app-bottom-nav a:hover { color: var(--foreground); text-decoration: none; }
 .app-bottom-nav .app-bottom-nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 66px; height: 32px; border-radius: 999px; transition: background-color .2s ease, color .2s ease; }
@@ -1139,6 +1140,9 @@ body { padding-bottom: var(--app-bottom-nav-height); }
 .app-bottom-nav a[data-active="true"] .app-bottom-nav-icon { background: color-mix(in oklab, var(--app-tab-accent) 22%, transparent); color: var(--app-tab-accent); }
 .app-bottom-nav { --app-tab-accent: oklch(0.62 0.15 150); }
 html[data-app="freshflix"] .app-bottom-nav { --app-tab-accent: var(--freshflix-brand); }
+html[data-app="games"] .app-bottom-nav { --app-tab-accent: var(--fresh-accent-ink); }
+/* Four labels fit a narrow phone only at a smaller size. */
+@media (max-width: 420px) { .app-bottom-nav a { font-size: 11px; } .app-bottom-nav .app-bottom-nav-label { gap: 4px; } .app-bottom-nav .app-bottom-nav-icon { width: 56px; } }
 
 /* Navigation feedback: tab pulse + top progress bar */
 @keyframes app-tab-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.88); opacity: .6; } }
