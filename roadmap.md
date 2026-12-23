@@ -45,3 +45,9 @@
 - [x] Add Local radios before Live radios, with Ugandan stations and a link to the full local directory.
 - [x] Verify desktop, phone and current preview size, including real CBS carousel playback; all 40 focused tests pass.
 - [x] Run the full suite: 920 pass, 4 skipped; only the already-listed Fresh TV static education export test fails.
+
+# Radio directory browsing
+
+- [x] Automatically append station batches while scrolling instead of requiring Show more stations.
+- [x] Make station thumbnails open their dedicated pages while preserving the separate play button.
+- [x] Verify scrolling, filters and station navigation at 1280px, 390px and 889px; all 28 focused tests pass.

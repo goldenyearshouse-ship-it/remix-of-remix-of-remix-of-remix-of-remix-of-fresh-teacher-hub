@@ -23,7 +23,7 @@ export function StationCards({ stations = liveStations, variant = 'grid' }: { st
     const busy = active && (player.isPlaying || player.isLoading);
     return <article className="live-station-card min-w-0" key={station.id}>
       <div className="group relative">
-        <StationLogo station={station} />
+        <Link to="/radio/song/$artistId/$songId" params={{ artistId: station.artistId, songId: station.id }} preload={false} className="block" aria-label={`Open ${station.title} radio page`}><StationLogo station={station} /></Link>
         {station.station?.status && <span className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[11px] font-bold ${station.station.status === 'live' ? 'bg-red-600 text-white' : 'bg-background/85 text-foreground'}`}>{station.station.status === 'live' ? 'Live' : 'Scheduled'}</span>}
         <Button size="icon" className="absolute bottom-2 right-2 rounded-full" aria-label={`${busy ? 'Pause' : 'Listen to'} ${station.title}`} title={`${busy ? 'Pause' : 'Listen to'} ${station.title}`} onClick={() => {
           if (active) { player.toggle(); if (!busy) openFullPlayer(); }
