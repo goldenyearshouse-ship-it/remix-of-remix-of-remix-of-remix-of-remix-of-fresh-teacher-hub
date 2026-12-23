@@ -15,3 +15,9 @@
 - [x] Smaller search list (about 1.35 MB compressed, only on search) and game detail files under 39 KB; browser lists read as static files. Persistent cache reuse depends on hosting headers and is not guaranteed.
 - [x] Game page shows the cover with a Play button; no provider request or iframe before the tap. Verified on desktop and phone, including throttled phone search.
 - [ ] End-to-end third-party gameplay remains unverified: Tetris provider responds successfully, but the initial frame was blank in the check. Other providers and devices require real gameplay checks.
+
+# Fresh Games shared navigation and footer
+
+- [x] Match the wooden top bar and menu/search/theme icons, keeping actions specific to Fresh Games.
+- [x] Use the shared footer with working existing page links and light/dark colors.
+- [x] Verify desktop and phone navigation, game search, theme and the tap-to-play screen.

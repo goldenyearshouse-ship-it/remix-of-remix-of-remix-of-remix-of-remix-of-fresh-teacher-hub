@@ -1,9 +1,14 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useHydrated, useLocation, useNavigate, useSearch } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Baby, Bot, Box, Car, Compass, Crosshair, Gamepad2, Gem, Globe, Goal, Heart, Joystick, MousePointerClick, PersonStanding, Rocket, Users, Utensils, Gift, History, Home, Menu, Moon, Puzzle, Search, Shuffle, Snowflake, Sparkles, Sun, Trophy, X, Zap } from "lucide-react";
+import { Baby, Bot, Box, Car, Compass, Crosshair, Gamepad2, Gem, Globe, Goal, Heart, Joystick, MousePointerClick, PersonStanding, Rocket, Users, Utensils, Gift, History, Home, Menu, Puzzle, Search, Shuffle, Snowflake, Sparkles, Trophy, X, Zap } from "lucide-react";
 import { catalogManifestQueryOptions, catalogPageQueryOptions } from "@/lib/games/catalog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+
+import { WoodenTopBar } from "@/components/navigation/wooden-top-bar";
+import { BrandSlogan } from "@/components/shared/brand-slogan";
+import { SiteFooter } from "@/components/site-footer";
+import { Button } from "@/components/ui/button";
 
 const categoryIcons: Record<string, typeof Gamepad2> = {
   puzzle: Puzzle, arcade: Joystick, hypercasual: Sparkles, girls: Heart,
@@ -12,15 +17,6 @@ const categoryIcons: Record<string, typeof Gamepad2> = {
   stickman: PersonStanding, "3d": Box, cooking: Utensils, soccer: Goal,
   "baby-hazel": Baby, bejeweled: Gem, "2-player": Gamepad2, io: Globe, ai: Bot,
 };
-
-// CrazyGames-style toggle: three lines plus a chevron showing which way the menu will move.
-function MenuToggleGlyph({ open }: { open: boolean }) {
-  return <svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24">
-    {open
-      ? <><path d="M3 6.5h13M3 12h9M3 17.5h13" stroke="currentColor" strokeLinecap="round" strokeWidth="2" /><path d="M20.5 8.5v7L16 12z" fill="currentColor" /></>
-      : <><path d="M8 6.5h13M8 12h9M8 17.5h13" stroke="currentColor" strokeLinecap="round" strokeWidth="2" /><path d="M3.5 8.5v7L8 12z" fill="currentColor" /></>}
-  </svg>;
-}
 
 export function PortalChrome({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();
@@ -32,6 +28,11 @@ export function PortalChrome({ children }: { children: ReactNode }) {
   const { data: firstPage } = useSuspenseQuery(catalogPageQueryOptions("all", 1));
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const searchTrigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (searchOpen) searchInput.current?.focus(); }, [searchOpen]);
+  const closeSearch = () => { setSearchOpen(false); searchTrigger.current?.focus(); };
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
 
   useEffect(() => {
@@ -71,38 +72,31 @@ export function PortalChrome({ children }: { children: ReactNode }) {
 
   return <div className={`portal-shell fresh-restored${sidebarOpen ? "" : " fresh-rail-hidden"}`}>
     <a className="portal-skip-link" href="#main-content">Skip to games</a>
-    <header className="portal-header">
-      <div className="fresh-header-brand">
-        <button type="button" className="portal-icon-button fresh-desktop-toggle" aria-label={sidebarOpen ? "Hide menu" : "Show menu"} aria-expanded={sidebarOpen} aria-controls="site-navigation" disabled={!hydrated} onClick={() => setSidebarOpen(value => !value)}><MenuToggleGlyph open={sidebarOpen} /></button>
-        <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-          <SheetTrigger asChild><button type="button" className="portal-icon-button fresh-mobile-toggle" aria-label="Open menu" disabled={!hydrated}><Menu size={24} /></button></SheetTrigger>
-          <SheetContent side="left" className="fresh-mobile-drawer">
-            <SheetTitle className="fresh-drawer-title">Fresh Games</SheetTitle>
-            <SheetDescription className="portal-visually-hidden">Browse games and categories</SheetDescription>
-            {navigation(true)}
-          </SheetContent>
-        </Sheet>
-        <Link to="/games" className="portal-brand" aria-label="Fresh Games home"><img src="/fresh-games/favicon.svg" alt="" width={32} height={32} /><strong>Fresh<span>Games</span></strong></Link>
-      </div>
-      <form className="portal-search" role="search" onSubmit={event => event.preventDefault()}>
-        <Search size={18} aria-hidden="true" />
-        <input type="search" aria-label="Search all games" placeholder="Search" value={query} disabled={!hydrated} autoComplete="off" onChange={event => void navigate({ to: "/games", search: event.target.value ? { q: event.target.value } : {}, replace: true, resetScroll: false })} />
-        {query && <button type="button" aria-label="Clear search" onClick={() => void navigate({ to: "/games", search: {}, replace: true })}><X size={17} /></button>}
-      </form>
-      <div className="fresh-header-actions">
-        <button type="button" className="portal-icon-button fresh-random-button" aria-label="Play a random game" disabled={!hydrated} onClick={randomGame}><Shuffle size={20} /></button>
-        <button type="button" className="fresh-theme-toggle" aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} disabled={!hydrated} onClick={() => setTheme(value => value === "dark" ? "light" : "dark")}><Moon size={17} className={theme === "dark" ? "is-selected" : ""} /><Sun size={17} className={theme !== "dark" ? "is-selected" : ""} /></button>
-      </div>
-    </header>
+    <WoodenTopBar menu={<>
+      <Button variant="source" size="source" className="library-icon-control fresh-desktop-toggle" aria-label={sidebarOpen ? "Hide menu" : "Show menu"} aria-expanded={sidebarOpen} aria-controls="site-navigation" disabled={!hydrated} onClick={() => setSidebarOpen(value => !value)}><Menu /></Button>
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+        <SheetTrigger asChild><Button variant="source" size="source" className="library-icon-control fresh-mobile-toggle" aria-label="Open menu" disabled={!hydrated}><Menu /></Button></SheetTrigger>
+        <SheetContent side="left" className="fresh-mobile-drawer">
+          <SheetTitle className="fresh-drawer-title">Fresh Games</SheetTitle>
+          <SheetDescription className="portal-visually-hidden">Browse games and categories</SheetDescription>
+          {navigation(true)}
+        </SheetContent>
+      </Sheet>
+    </>} brand={<Link to="/games" className="library-brand" aria-label="Fresh Games home"><span>FRESH GAMES</span><BrandSlogan className="library-brand-caption" /></Link>}
+      actions={<>
+        <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search games" title="Search games" aria-expanded={searchOpen} aria-controls="games-header-search" disabled={!hydrated} onClick={() => setSearchOpen(value => !value)}><Search /></Button>
+        <Button variant="source" size="source" className="library-install-control library-theme-control" aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} disabled={!hydrated} onClick={() => setTheme(value => value === "dark" ? "light" : "dark")}><span aria-hidden="true">{theme === "dark" ? '🌚' : '🌞'}</span></Button>
+        {searchOpen && <form id="games-header-search" className="games-header-search" role="search" onSubmit={event => event.preventDefault()} onKeyDown={event => { if (event.key === "Escape") closeSearch(); }}>
+          <Search size={18} aria-hidden="true" />
+          <input ref={searchInput} type="search" aria-label="Search all games" placeholder="Search games" value={query} autoComplete="off" onChange={event => void navigate({ to: "/games", search: event.target.value ? { q: event.target.value } : {}, replace: true, resetScroll: false })} />
+          {query && <Button variant="source" size="source" className="library-icon-control" aria-label="Clear search" onClick={() => void navigate({ to: "/games", search: {}, replace: true })}><X /></Button>}
+          <Button variant="source" size="source" className="library-icon-control" aria-label="Close search" onClick={closeSearch}><X /></Button>
+        </form>}
+      </>} />
     <aside id="site-navigation" className="portal-sidebar">{navigation(false)}</aside>
     <div className="fresh-content">
       {children}
-      <footer className="fresh-footer">
-        <div className="fresh-footer-brand"><Link to="/games" className="portal-brand"><img src="/fresh-games/favicon.svg" alt="" width={36} height={36} /><strong>Fresh<span>Games</span></strong></Link><p>Free games. Fresh discoveries.</p><p>© Fresh Games. Game rights belong to their respective owners.</p></div>
-        <div><h2>Discover</h2><Link to="/games">All games</Link><Link to="/games/history">History</Link><Link to="/games/tags/christmas">Christmas games</Link><Link to="/games/tags/winter">Winter games</Link></div>
-        <div><h2>Categories</h2>{manifest.categories.slice(0, 6).map(category => <Link aria-label={category.name} key={category.slug} to="/games/category/$slug" params={{ slug: category.slug }} search={{ q: "" }}>{category.name} games</Link>)}</div>
-        <div><h2>Play your way</h2><p>{manifest.total.toLocaleString("en-US")} catalog games</p><p>No visitor account required.</p><p>Play inside Fresh Games. Availability and device support vary by provider.</p></div>
-      </footer>
+      <SiteFooter owner="Fresh Games. Game rights belong to their respective owners." quickLinks={[{ to: '/games', label: 'Home' }, { to: '/games/history', label: 'History' }, { to: '/about', label: 'About Us' }, { to: '/disclaimer', label: 'Disclaimer' }]} legalLinks={[{ to: '/terms', label: 'Terms of Service' }, { to: '/privacy', label: 'Privacy Policy' }]} />
     </div>
   </div>;
 }
