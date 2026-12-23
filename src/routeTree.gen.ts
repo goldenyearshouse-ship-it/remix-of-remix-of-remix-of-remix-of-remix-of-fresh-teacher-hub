@@ -31,6 +31,8 @@ import { Route as FreshflixSearchRouteImport } from './routes/freshflix.search'
 import { Route as FreshflixSeriesRouteImport } from './routes/freshflix.series'
 import { Route as FreshflixTermsRouteImport } from './routes/freshflix.terms'
 import { Route as FreshflixWatchlistRouteImport } from './routes/freshflix.watchlist'
+import { Route as GamesIndexRouteImport } from './routes/games.index'
+import { Route as GamesHistoryRouteImport } from './routes/games.history'
 import { Route as MoreRepoRouteImport } from './routes/more.$repo'
 import { Route as NewDocumentsCategoryRouteImport } from './routes/new-documents.$category'
 import { Route as RadioIndexRouteImport } from './routes/radio.index'
@@ -52,6 +54,10 @@ import { Route as FreshflixEducationSlugRouteImport } from './routes/freshflix.e
 import { Route as FreshflixLessonIdRouteImport } from './routes/freshflix.lesson.$id'
 import { Route as FreshflixMovieIdRouteImport } from './routes/freshflix.movie.$id'
 import { Route as FreshflixTvIdRouteImport } from './routes/freshflix.tv.$id'
+import { Route as GamesCategorySlugRouteImport } from './routes/games.category.$slug'
+import { Route as GamesGameSlugRouteImport } from './routes/games.game.$slug'
+import { Route as GamesTagsChristmasRouteImport } from './routes/games.tags.christmas'
+import { Route as GamesTagsWinterRouteImport } from './routes/games.tags.winter'
 import { Route as RadioArtistArtistIdRouteImport } from './routes/radio.artist.$artistId'
 import { Route as RadioGenresKadongoKamuRouteImport } from './routes/radio.genres_.kadongo-kamu'
 import { Route as RadioMixMixIdRouteImport } from './routes/radio.mix.$mixId'
@@ -168,6 +174,16 @@ const FreshflixWatchlistRoute = FreshflixWatchlistRouteImport.update({
   path: '/watchlist',
   getParentRoute: () => FreshflixRoute,
 } as any)
+const GamesIndexRoute = GamesIndexRouteImport.update({
+  id: '/games/',
+  path: '/games/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesHistoryRoute = GamesHistoryRouteImport.update({
+  id: '/games/history',
+  path: '/games/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MoreRepoRoute = MoreRepoRouteImport.update({
   id: '/more/$repo',
   path: '/more/$repo',
@@ -273,6 +289,26 @@ const FreshflixTvIdRoute = FreshflixTvIdRouteImport.update({
   path: '/tv/$id',
   getParentRoute: () => FreshflixRoute,
 } as any)
+const GamesCategorySlugRoute = GamesCategorySlugRouteImport.update({
+  id: '/games/category/$slug',
+  path: '/games/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesGameSlugRoute = GamesGameSlugRouteImport.update({
+  id: '/games/game/$slug',
+  path: '/games/game/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesTagsChristmasRoute = GamesTagsChristmasRouteImport.update({
+  id: '/games/tags/christmas',
+  path: '/games/tags/christmas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesTagsWinterRoute = GamesTagsWinterRouteImport.update({
+  id: '/games/tags/winter',
+  path: '/games/tags/winter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RadioArtistArtistIdRoute = RadioArtistArtistIdRouteImport.update({
   id: '/artist/$artistId',
   path: '/artist/$artistId',
@@ -322,6 +358,7 @@ export interface FileRoutesByFullPath {
   '/freshflix/series': typeof FreshflixSeriesRoute
   '/freshflix/terms': typeof FreshflixTermsRoute
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
+  '/games/history': typeof GamesHistoryRoute
   '/more/$repo': typeof MoreRepoRoute
   '/new-documents/$category': typeof NewDocumentsCategoryRoute
   '/radio/about': typeof RadioAboutRoute
@@ -336,6 +373,7 @@ export interface FileRoutesByFullPath {
   '/radio/top-100': typeof RadioTop100Route
   '/radio/top10': typeof RadioTop10Route
   '/freshflix/': typeof FreshflixIndexRoute
+  '/games/': typeof GamesIndexRoute
   '/radio/': typeof RadioIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
@@ -344,6 +382,10 @@ export interface FileRoutesByFullPath {
   '/freshflix/lesson/$id': typeof FreshflixLessonIdRoute
   '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
   '/freshflix/tv/$id': typeof FreshflixTvIdRoute
+  '/games/category/$slug': typeof GamesCategorySlugRoute
+  '/games/game/$slug': typeof GamesGameSlugRoute
+  '/games/tags/christmas': typeof GamesTagsChristmasRoute
+  '/games/tags/winter': typeof GamesTagsWinterRoute
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
   '/radio/genres/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
   '/radio/mix/$mixId': typeof RadioMixMixIdRoute
@@ -370,6 +412,7 @@ export interface FileRoutesByTo {
   '/freshflix/series': typeof FreshflixSeriesRoute
   '/freshflix/terms': typeof FreshflixTermsRoute
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
+  '/games/history': typeof GamesHistoryRoute
   '/more/$repo': typeof MoreRepoRoute
   '/new-documents/$category': typeof NewDocumentsCategoryRoute
   '/radio/about': typeof RadioAboutRoute
@@ -384,6 +427,7 @@ export interface FileRoutesByTo {
   '/radio/top-100': typeof RadioTop100Route
   '/radio/top10': typeof RadioTop10Route
   '/freshflix': typeof FreshflixIndexRoute
+  '/games': typeof GamesIndexRoute
   '/radio': typeof RadioIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
@@ -392,6 +436,10 @@ export interface FileRoutesByTo {
   '/freshflix/lesson/$id': typeof FreshflixLessonIdRoute
   '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
   '/freshflix/tv/$id': typeof FreshflixTvIdRoute
+  '/games/category/$slug': typeof GamesCategorySlugRoute
+  '/games/game/$slug': typeof GamesGameSlugRoute
+  '/games/tags/christmas': typeof GamesTagsChristmasRoute
+  '/games/tags/winter': typeof GamesTagsWinterRoute
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
   '/radio/genres/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
   '/radio/mix/$mixId': typeof RadioMixMixIdRoute
@@ -421,6 +469,7 @@ export interface FileRoutesById {
   '/freshflix/series': typeof FreshflixSeriesRoute
   '/freshflix/terms': typeof FreshflixTermsRoute
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
+  '/games/history': typeof GamesHistoryRoute
   '/more/$repo': typeof MoreRepoRoute
   '/new-documents/$category': typeof NewDocumentsCategoryRoute
   '/radio/about': typeof RadioAboutRoute
@@ -435,6 +484,7 @@ export interface FileRoutesById {
   '/radio/top-100': typeof RadioTop100Route
   '/radio/top10': typeof RadioTop10Route
   '/freshflix/': typeof FreshflixIndexRoute
+  '/games/': typeof GamesIndexRoute
   '/radio/': typeof RadioIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
@@ -443,6 +493,10 @@ export interface FileRoutesById {
   '/freshflix/lesson/$id': typeof FreshflixLessonIdRoute
   '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
   '/freshflix/tv/$id': typeof FreshflixTvIdRoute
+  '/games/category/$slug': typeof GamesCategorySlugRoute
+  '/games/game/$slug': typeof GamesGameSlugRoute
+  '/games/tags/christmas': typeof GamesTagsChristmasRoute
+  '/games/tags/winter': typeof GamesTagsWinterRoute
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
   '/radio/genres_/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
   '/radio/mix/$mixId': typeof RadioMixMixIdRoute
@@ -473,6 +527,7 @@ export interface FileRouteTypes {
     | '/freshflix/series'
     | '/freshflix/terms'
     | '/freshflix/watchlist'
+    | '/games/history'
     | '/more/$repo'
     | '/new-documents/$category'
     | '/radio/about'
@@ -487,6 +542,7 @@ export interface FileRouteTypes {
     | '/radio/top-100'
     | '/radio/top10'
     | '/freshflix/'
+    | '/games/'
     | '/radio/'
     | '/api/public/movie-data'
     | '/api/public/test-document'
@@ -495,6 +551,10 @@ export interface FileRouteTypes {
     | '/freshflix/lesson/$id'
     | '/freshflix/movie/$id'
     | '/freshflix/tv/$id'
+    | '/games/category/$slug'
+    | '/games/game/$slug'
+    | '/games/tags/christmas'
+    | '/games/tags/winter'
     | '/radio/artist/$artistId'
     | '/radio/genres/kadongo-kamu'
     | '/radio/mix/$mixId'
@@ -521,6 +581,7 @@ export interface FileRouteTypes {
     | '/freshflix/series'
     | '/freshflix/terms'
     | '/freshflix/watchlist'
+    | '/games/history'
     | '/more/$repo'
     | '/new-documents/$category'
     | '/radio/about'
@@ -535,6 +596,7 @@ export interface FileRouteTypes {
     | '/radio/top-100'
     | '/radio/top10'
     | '/freshflix'
+    | '/games'
     | '/radio'
     | '/api/public/movie-data'
     | '/api/public/test-document'
@@ -543,6 +605,10 @@ export interface FileRouteTypes {
     | '/freshflix/lesson/$id'
     | '/freshflix/movie/$id'
     | '/freshflix/tv/$id'
+    | '/games/category/$slug'
+    | '/games/game/$slug'
+    | '/games/tags/christmas'
+    | '/games/tags/winter'
     | '/radio/artist/$artistId'
     | '/radio/genres/kadongo-kamu'
     | '/radio/mix/$mixId'
@@ -571,6 +637,7 @@ export interface FileRouteTypes {
     | '/freshflix/series'
     | '/freshflix/terms'
     | '/freshflix/watchlist'
+    | '/games/history'
     | '/more/$repo'
     | '/new-documents/$category'
     | '/radio/about'
@@ -585,6 +652,7 @@ export interface FileRouteTypes {
     | '/radio/top-100'
     | '/radio/top10'
     | '/freshflix/'
+    | '/games/'
     | '/radio/'
     | '/api/public/movie-data'
     | '/api/public/test-document'
@@ -593,6 +661,10 @@ export interface FileRouteTypes {
     | '/freshflix/lesson/$id'
     | '/freshflix/movie/$id'
     | '/freshflix/tv/$id'
+    | '/games/category/$slug'
+    | '/games/game/$slug'
+    | '/games/tags/christmas'
+    | '/games/tags/winter'
     | '/radio/artist/$artistId'
     | '/radio/genres_/kadongo-kamu'
     | '/radio/mix/$mixId'
@@ -613,10 +685,16 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   DocSlugRoute: typeof DocSlugRoute
+  GamesHistoryRoute: typeof GamesHistoryRoute
   MoreRepoRoute: typeof MoreRepoRoute
   NewDocumentsCategoryRoute: typeof NewDocumentsCategoryRoute
+  GamesIndexRoute: typeof GamesIndexRoute
   ApiPublicMovieDataRoute: typeof ApiPublicMovieDataRoute
   ApiPublicTestDocumentRoute: typeof ApiPublicTestDocumentRoute
+  GamesCategorySlugRoute: typeof GamesCategorySlugRoute
+  GamesGameSlugRoute: typeof GamesGameSlugRoute
+  GamesTagsChristmasRoute: typeof GamesTagsChristmasRoute
+  GamesTagsWinterRoute: typeof GamesTagsWinterRoute
   ApiPublicTestDocumentNameRoute: typeof ApiPublicTestDocumentNameRoute
 }
 
@@ -776,6 +854,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreshflixWatchlistRouteImport
       parentRoute: typeof FreshflixRoute
     }
+    '/games/': {
+      id: '/games/'
+      path: '/games'
+      fullPath: '/games/'
+      preLoaderRoute: typeof GamesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/history': {
+      id: '/games/history'
+      path: '/games/history'
+      fullPath: '/games/history'
+      preLoaderRoute: typeof GamesHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/more/$repo': {
       id: '/more/$repo'
       path: '/more/$repo'
@@ -923,6 +1015,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreshflixTvIdRouteImport
       parentRoute: typeof FreshflixRoute
     }
+    '/games/category/$slug': {
+      id: '/games/category/$slug'
+      path: '/games/category/$slug'
+      fullPath: '/games/category/$slug'
+      preLoaderRoute: typeof GamesCategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/game/$slug': {
+      id: '/games/game/$slug'
+      path: '/games/game/$slug'
+      fullPath: '/games/game/$slug'
+      preLoaderRoute: typeof GamesGameSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/tags/christmas': {
+      id: '/games/tags/christmas'
+      path: '/games/tags/christmas'
+      fullPath: '/games/tags/christmas'
+      preLoaderRoute: typeof GamesTagsChristmasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/tags/winter': {
+      id: '/games/tags/winter'
+      path: '/games/tags/winter'
+      fullPath: '/games/tags/winter'
+      preLoaderRoute: typeof GamesTagsWinterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/radio/artist/$artistId': {
       id: '/radio/artist/$artistId'
       path: '/artist/$artistId'
@@ -1054,10 +1174,16 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   DocSlugRoute: DocSlugRoute,
+  GamesHistoryRoute: GamesHistoryRoute,
   MoreRepoRoute: MoreRepoRoute,
   NewDocumentsCategoryRoute: NewDocumentsCategoryRoute,
+  GamesIndexRoute: GamesIndexRoute,
   ApiPublicMovieDataRoute: ApiPublicMovieDataRoute,
   ApiPublicTestDocumentRoute: ApiPublicTestDocumentRoute,
+  GamesCategorySlugRoute: GamesCategorySlugRoute,
+  GamesGameSlugRoute: GamesGameSlugRoute,
+  GamesTagsChristmasRoute: GamesTagsChristmasRoute,
+  GamesTagsWinterRoute: GamesTagsWinterRoute,
   ApiPublicTestDocumentNameRoute: ApiPublicTestDocumentNameRoute,
 }
 export const routeTree = rootRouteImport
