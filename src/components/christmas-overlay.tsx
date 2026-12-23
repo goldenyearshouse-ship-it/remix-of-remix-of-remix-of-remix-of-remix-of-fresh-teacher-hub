@@ -163,15 +163,26 @@ export function SeasonalOverlay() {
       if (barElement) {
         const bar = barElement.getBoundingClientRect();
         if (!eid && wire) {
-          // The same rounded swags as Munowatch hang below the shared wooden bar.
+          // Lift the tie points onto the plank while keeping the rounded swags below it.
           // Sprites and wire are cached at resize, not redrawn for every frame.
+          const wireTop = bar.bottom - 10 * lightScale;
           ctx.globalAlpha = 0.9;
-          ctx.drawImage(wire.canvas, bar.left, bar.bottom, width, 22 * lightScale + 40);
+          ctx.drawImage(wire.canvas, bar.left, wireTop, width, 22 * lightScale + 40);
+          const span = Math.max(220, Math.min(420, width / 4));
+          ctx.fillStyle = '#706454';
+          ctx.strokeStyle = '#e2d3b8';
+          ctx.lineWidth = 0.8;
+          for (let x = 0; x <= bar.width; x += span) {
+            ctx.beginPath();
+            ctx.arc(bar.left + x, wireTop + 4, 2 * lightScale, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
           bulbs.forEach((bulb, index) => {
             const sprite = lightSprites[index % lightSprites.length];
             if (!sprite) return;
             ctx.globalAlpha = reducedMotion ? 0.9 : 0.9 * (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(elapsed * bulb.speed + bulb.phase)));
-            ctx.drawImage(sprite.canvas, bar.left + bulb.x - sprite.width / 2, bar.bottom + bulb.y - sprite.width / 2, sprite.width, sprite.width);
+            ctx.drawImage(sprite.canvas, bar.left + bulb.x - sprite.width / 2, wireTop + bulb.y - sprite.width / 2, sprite.width, sprite.width);
           });
         } else {
         const sloganElement = barElement.querySelector<HTMLElement>('.library-brand-caption, .ff-brand-slogan');
