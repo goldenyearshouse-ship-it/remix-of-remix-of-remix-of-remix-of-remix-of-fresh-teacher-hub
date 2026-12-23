@@ -120,9 +120,6 @@ function GamePage({ game, related }: { game: Game; related: CatalogGameSummary[]
               {game.thumbnail && <img src={game.thumbnail} alt="" width="640" height="480" fetchPriority="high" />}
               <div className="game-player-poster-shade" />
               <div className="game-player-poster-content">
-                {game.thumbnail
-                  ? <img className="game-player-start-cover" src={game.thumbnail} alt={`${game.title} cover`} width="512" height="384" />
-                  : <Gamepad2 className="game-player-placeholder-icon" size={76} aria-hidden="true" />}
                 <h2>{game.title}</h2>
                 <button type="button" className="game-player-play" onClick={() => setStarted(true)}><Play size={20} fill="currentColor" aria-hidden="true" /> Play now</button>
               </div>

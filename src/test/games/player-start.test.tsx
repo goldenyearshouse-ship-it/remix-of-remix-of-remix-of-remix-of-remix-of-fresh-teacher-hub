@@ -38,7 +38,6 @@ describe("low-data game start", () => {
     const Component = route.component;
     if (!Component) throw new Error("Missing game route");
     const { container } = render(<Component />);
-    expect(screen.getByAltText("Tetris cover")).toBeVisible();
     expect(container.querySelector("iframe")).toBeNull();
     expect(recordRecentGame).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Play now" }));
