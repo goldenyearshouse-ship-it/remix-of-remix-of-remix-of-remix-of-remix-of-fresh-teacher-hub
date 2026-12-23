@@ -53,7 +53,7 @@ export function decodeSearchEntry(entry: SearchIndexEntry, categories: string[])
     slug: slug ?? slugifyCatalogValue(title),
     title,
     category: categories[category] ?? "",
-    thumbnail: !cover ? null : cover.startsWith("http") ? cover : `https://img.gamemonetize.com/${cover}/512x384.jpg`,
+    thumbnail: !cover ? null : /^[a-z0-9]+$/.test(cover) ? `https://img.gamemonetize.com/${cover}/512x384.jpg` : cover,
   };
 }
 

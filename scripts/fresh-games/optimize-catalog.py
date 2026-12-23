@@ -71,7 +71,7 @@ else:
     entries = []
     for entry in old["games"]:
         title, category, thumb = entry[0], old["categories"][entry[1]], entry[2]
-        if thumb and not thumb.startswith("http"):
+        if thumb and re.fullmatch(r"[a-z0-9]+", thumb):
             thumb = f"https://img.gamemonetize.com/{thumb}/512x384.jpg"
         entries.append([entry[3] if len(entry) > 3 else slugify(title), title, category, thumb])
 categories = sorted({entry[2] for entry in entries})

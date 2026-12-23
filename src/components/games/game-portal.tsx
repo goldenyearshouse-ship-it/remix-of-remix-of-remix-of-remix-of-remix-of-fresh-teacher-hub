@@ -25,13 +25,13 @@ const featuredGames: CatalogGameSummary[] = [
     "slug": "temple-run-2-macvg",
     "title": "Temple Run 2",
     "category": "Action",
-    "thumbnail": "https://macvg-games.github.io/action-games/temple-run-2/img/og-icon.png"
+    "thumbnail": "/__l5e/assets-v1/7354d465-c28a-4ebc-9fbb-1f95c2347cf7/temple-run-2-macvg.webp"
   },
   {
     "slug": "subway-surfers",
     "title": "Subway Surfers",
     "category": "Action",
-    "thumbnail": "https://macvg-games.github.io/action-games/subway-surfers/img/splash.jpg"
+    "thumbnail": "/__l5e/assets-v1/8835b13b-60c4-4063-b3c5-5f5666bbe37c/subway-surfers.webp"
   },
   {
     "slug": "tetris",
@@ -49,13 +49,13 @@ const featuredGames: CatalogGameSummary[] = [
     "slug": "drive-mad-macvg",
     "title": "Drive Mad",
     "category": "Racing",
-    "thumbnail": "https://macvg-games.github.io/driving-games/drive-mad/logo.jpg"
+    "thumbnail": "/__l5e/assets-v1/ac36e4cf-0065-4205-8adb-623482bf1474/drive-mad-macvg.webp"
   },
   {
     "slug": "apple-shooter",
     "title": "Apple Shooter",
     "category": "Action",
-    "thumbnail": "https://macvg-games.github.io/action-games/apple-shooter/Untitled.jpg"
+    "thumbnail": "/__l5e/assets-v1/87560f89-010a-42fd-874d-febc48551ab4/apple-shooter.webp"
   },
   {
     "slug": "ludo-classic",
@@ -90,9 +90,10 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
   const requestRef = useRef(0);
   const loadingRef = useRef(false);
 
-  useEffect(() => {
+  // The search helper starts with the first search, not with the page.
+  const searchWorker = useCallback(() => {
+    if (workerRef.current) return workerRef.current;
     const worker = new Worker(new URL("../../lib/games/catalog-search.worker.ts", import.meta.url), { type: "module" });
-    workerRef.current = worker;
     worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
       if (event.data.id !== requestRef.current) return;
       setSearchItems(event.data.items);
@@ -103,10 +104,12 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
       setSearchError("Search is unavailable right now. Please try again.");
       setSearching(false);
     };
-    return () => {
-      worker.terminate();
-      workerRef.current = null;
-    };
+    workerRef.current = worker;
+    return worker;
+  }, []);
+  useEffect(() => () => {
+    workerRef.current?.terminate();
+    workerRef.current = null;
   }, []);
 
   const normalizedQuery = searchQuery.trim();
@@ -121,10 +124,10 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
     setSearching(true);
     const id = ++requestRef.current;
     const timeout = window.setTimeout(() => {
-      workerRef.current?.postMessage({ id, query: normalizedQuery });
+      searchWorker().postMessage({ id, query: normalizedQuery });
     }, 140);
     return () => window.clearTimeout(timeout);
-  }, [normalizedQuery]);
+  }, [normalizedQuery, searchWorker]);
 
   const loadMore = useCallback(() => {
     if (loadingRef.current || !initialPage || nextPage > initialPage.totalPages || normalizedQuery) return;
@@ -159,7 +162,7 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
       <h1 className="portal-visually-hidden">Free online games</h1>
       <section className="fresh-featured" aria-label="Featured now">
         <div className="fresh-section-heading"><h2>Featured now 🔥</h2><a className="fresh-see-all" href="#discover-games">Explore games <ChevronDown size={14} /></a></div>
-        <div className="fresh-mosaic">{featuredGames.map((game, index) => <GameCard key={game.slug} game={game} index={index} />)}</div>
+        <div className="fresh-mosaic">{featuredGames.map((game, index) => <GameCard key={game.slug} game={game} index={index} backdrop />)}</div>
       </section>
       <ContinuePlaying />
       <GameCarousel title="Explore favorites 🏆" items={initialPage.items.slice(24, 48)} multirow />
