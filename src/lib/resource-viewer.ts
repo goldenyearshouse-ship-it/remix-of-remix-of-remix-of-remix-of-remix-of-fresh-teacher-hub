@@ -2,7 +2,7 @@ import type { ResourceRecord } from './resources';
 import { convertedPdfUrl } from './converted-documents';
 import { testDocumentDownloadUrl, testDocumentPreviewUrl } from './test-document-proxy';
 import media from '@/data/resource-media.json';
-import { downloadBlob, downloadLink, needsDirectDownloadLink } from './download-file';
+import { downloadLink } from './download-file';
 import { hideViewerLoading, hideViewerLoadingWhenReady } from './viewer-loading';
 import { resolveDocumentUrl } from './cloudflare-documents';
 
@@ -19,11 +19,7 @@ function installDownloadHandler() {
     event.preventDefault();
     if (event.type !== 'click' && event.type !== 'touchend') return;
     const { url, name } = currentDownload;
-    if (needsDirectDownloadLink()) { downloadLink(testDocumentDownloadUrl(url, name), name); return; }
-    fetch(url)
-      .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.blob(); })
-      .then(blob => downloadBlob(new Blob([blob], { type: 'application/pdf' }), name))
-      .catch(() => { window.open(url, '_blank', 'noopener'); });
+    downloadLink(testDocumentDownloadUrl(url, name), name);
   };
   for (const type of ['touchend', 'click']) document.addEventListener(type, handle, true);
 }

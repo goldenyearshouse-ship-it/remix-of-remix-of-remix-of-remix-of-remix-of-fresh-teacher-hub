@@ -51,3 +51,9 @@
 - [x] Automatically append station batches while scrolling instead of requiring Show more stations.
 - [x] Make station thumbnails open their dedicated pages while preserving the separate play button.
 - [x] Verify scrolling, filters and station navigation at 1280px, 390px and 889px; all 28 focused tests pass.
+
+# Universal direct downloads
+
+- [x] Replace Library document, embedded-viewer, flipbook and song blob/iframe downloads with direct web links in browsers and Android WebView.
+- [x] Send Content-Disposition attachment from every named document download address while keeping plain preview addresses inline.
+- [ ] Verify focused tests, real browser downloads and the full app test suite.
