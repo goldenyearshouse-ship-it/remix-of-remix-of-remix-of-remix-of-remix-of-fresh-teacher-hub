@@ -21,3 +21,8 @@
 - [x] Match the wooden top bar and menu/search/theme icons, keeping actions specific to Fresh Games.
 - [x] Use the shared footer with working existing page links and light/dark colors.
 - [x] Verify desktop and phone navigation, game search, theme and the tap-to-play screen.
+
+# Christmas decoration
+
+- [x] Match Munowatch's hanging string, glowing lights and snowflakes without star, gift or tree icons.
+- [x] Check desktop and phone appearance and reduced-motion behavior.
