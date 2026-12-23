@@ -31,3 +31,10 @@
 
 - [x] Play the uploaded Christmas song instead of the door creak from December 18 through January 5; retain the creak outside the season.
 - [x] Keep the song as a project-local asset, not in Lovable Cloud or hosted asset storage, and recheck playback.
+
+# Ugandan radio catalog expansion
+
+- [x] Audit all 319 Radio-Uganda directory listings and compare them with existing Uganda presets and international stations.
+- [x] Test every new HTTPS stream for a real audio response; exclude HTTP-only, duplicate and unavailable listings.
+- [x] Add 204 verified stations, including CBS Emmanduso and CBS Ey'Obujjajja, with their listed locations, frequencies and artwork.
+- [x] Update catalog tests and verify Uganda filtering, station search, details and CBS playback on desktop and phone.

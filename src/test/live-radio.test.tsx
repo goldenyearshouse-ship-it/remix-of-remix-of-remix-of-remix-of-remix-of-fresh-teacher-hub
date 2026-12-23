@@ -10,10 +10,16 @@ const station: MusicTrack = { id: 'station', artistId: 'live-radio', title: 'Sta
 const song: MusicTrack = { id: 'song', artistId: 'artist', title: 'Song', artist: 'Artist', cover: '', audioUrl: 'https://example.com/song.mp3' };
 
 describe('live radio playback policy', () => {
-  it('keeps all 85 existing Uganda presets alongside the international catalog', () => {
-    expect(ugandaStations).toHaveLength(85);
-    expect(filterStations('', '', '', 'Uganda').slice(0, 85).map(track => track.id)).toEqual(ugandaStations.map(track => track.id));
+  it('keeps all 85 original Uganda presets alongside the verified additions', () => {
+    expect(ugandaStations).toHaveLength(289);
+    expect(filterStations('', '', '', 'Uganda').slice(0, 85).map(track => track.id)).toEqual(ugandaStations.slice(0, 85).map(track => track.id));
     expect(ugandaStations.find(track => track.id === 'galaxy-fm')?.audioUrl).toBe('https://stream.zeno.fm/ahtmyttw5mftv');
+  });
+  it('includes both CBS FM channels with secure streams and their Kampala details', () => {
+    const emmanduso = ugandaStations.find(track => track.id === 'cbs-emmanduso');
+    const eyobujjajja = ugandaStations.find(track => track.id === 'cbs-eyobujjajja');
+    expect(emmanduso).toMatchObject({ title: 'CBS Emmanduso', audioUrl: 'https://s5.voscast.com:9905/EMMANDUSO', artist: '89.2 FM · Kampala', station: { frequency: '89.2 FM', location: 'Kampala, Uganda', region: 'Central', countryCode: 'UG' } });
+    expect(eyobujjajja).toMatchObject({ title: "CBS Ey'Obujjajja", audioUrl: 'https://s5.voscast.com:9909/EYOBUJJAJJA', artist: '88.8 FM · Kampala', station: { frequency: '88.8 FM', location: 'Kampala, Uganda', region: 'Central', countryCode: 'UG' } });
   });
   it('provides all 249 ISO country and territory categories without inventing streams', () => {
     expect(radioCountries).toHaveLength(249);
