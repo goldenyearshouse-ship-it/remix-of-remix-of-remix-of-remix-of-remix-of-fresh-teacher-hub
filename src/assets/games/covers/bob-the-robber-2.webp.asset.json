@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "d4e2dbf4-06d9-49ca-9605-274d55455089",
-  "project_id": "48fdd501-394e-4ed4-a738-ed4d545ded68",
-  "url": "/__l5e/assets-v1/d4e2dbf4-06d9-49ca-9605-274d55455089/bob-the-robber-2.webp",
-  "r2_key": "a/v1/48fdd501-394e-4ed4-a738-ed4d545ded68/d4e2dbf4-06d9-49ca-9605-274d55455089/bob-the-robber-2.webp",
-  "original_filename": "bob-the-robber-2.webp",
-  "size": 34384,
   "content_type": "image/webp",
-  "created_at": "2026-12-23T14:19:21Z"
+  "created_at": "2026-12-23T14:19:21Z",
+  "original_filename": "bob-the-robber-2.webp",
+  "project_id": "fd00dee4-f5db-4980-b2e5-0b809fd3b29f",
+  "r2_key": "a/v1/fd00dee4-f5db-4980-b2e5-0b809fd3b29f/d4e2dbf4-06d9-49ca-9605-274d55455089/bob-the-robber-2.webp",
+  "size": 34384,
+  "url": "/__l5e/assets-v1/d4e2dbf4-06d9-49ca-9605-274d55455089/bob-the-robber-2.webp",
+  "version": 1
 }

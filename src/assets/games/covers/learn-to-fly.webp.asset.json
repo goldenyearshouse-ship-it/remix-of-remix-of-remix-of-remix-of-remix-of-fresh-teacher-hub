@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b0238379-7b47-4c5a-9178-7f896bdf1ff0",
-  "project_id": "48fdd501-394e-4ed4-a738-ed4d545ded68",
-  "url": "/__l5e/assets-v1/b0238379-7b47-4c5a-9178-7f896bdf1ff0/learn-to-fly.webp",
-  "r2_key": "a/v1/48fdd501-394e-4ed4-a738-ed4d545ded68/b0238379-7b47-4c5a-9178-7f896bdf1ff0/learn-to-fly.webp",
-  "original_filename": "learn-to-fly.webp",
-  "size": 2742,
   "content_type": "image/webp",
-  "created_at": "2026-12-23T14:19:33Z"
+  "created_at": "2026-12-23T14:19:33Z",
+  "original_filename": "learn-to-fly.webp",
+  "project_id": "fd00dee4-f5db-4980-b2e5-0b809fd3b29f",
+  "r2_key": "a/v1/fd00dee4-f5db-4980-b2e5-0b809fd3b29f/b0238379-7b47-4c5a-9178-7f896bdf1ff0/learn-to-fly.webp",
+  "size": 2742,
+  "url": "/__l5e/assets-v1/b0238379-7b47-4c5a-9178-7f896bdf1ff0/learn-to-fly.webp",
+  "version": 1
 }

@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "ebe91658-a6ae-4c48-b034-947b2c636f51",
-  "project_id": "48fdd501-394e-4ed4-a738-ed4d545ded68",
-  "url": "/__l5e/assets-v1/ebe91658-a6ae-4c48-b034-947b2c636f51/moto-x3m-winter-macvg.webp",
-  "r2_key": "a/v1/48fdd501-394e-4ed4-a738-ed4d545ded68/ebe91658-a6ae-4c48-b034-947b2c636f51/moto-x3m-winter-macvg.webp",
-  "original_filename": "moto-x3m-winter-macvg.webp",
-  "size": 13042,
   "content_type": "image/webp",
-  "created_at": "2026-12-23T14:19:35Z"
+  "created_at": "2026-12-23T14:19:35Z",
+  "original_filename": "moto-x3m-winter-macvg.webp",
+  "project_id": "fd00dee4-f5db-4980-b2e5-0b809fd3b29f",
+  "r2_key": "a/v1/fd00dee4-f5db-4980-b2e5-0b809fd3b29f/ebe91658-a6ae-4c48-b034-947b2c636f51/moto-x3m-winter-macvg.webp",
+  "size": 13042,
+  "url": "/__l5e/assets-v1/ebe91658-a6ae-4c48-b034-947b2c636f51/moto-x3m-winter-macvg.webp",
+  "version": 1
 }

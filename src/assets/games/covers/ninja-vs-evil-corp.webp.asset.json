@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "2ff52ada-5175-4dc3-958d-5909037c892d",
-  "project_id": "48fdd501-394e-4ed4-a738-ed4d545ded68",
-  "url": "/__l5e/assets-v1/2ff52ada-5175-4dc3-958d-5909037c892d/ninja-vs-evil-corp.webp",
-  "r2_key": "a/v1/48fdd501-394e-4ed4-a738-ed4d545ded68/2ff52ada-5175-4dc3-958d-5909037c892d/ninja-vs-evil-corp.webp",
-  "original_filename": "ninja-vs-evil-corp.webp",
-  "size": 7190,
   "content_type": "image/webp",
-  "created_at": "2026-12-23T14:19:35Z"
+  "created_at": "2026-12-23T14:19:35Z",
+  "original_filename": "ninja-vs-evil-corp.webp",
+  "project_id": "fd00dee4-f5db-4980-b2e5-0b809fd3b29f",
+  "r2_key": "a/v1/fd00dee4-f5db-4980-b2e5-0b809fd3b29f/2ff52ada-5175-4dc3-958d-5909037c892d/ninja-vs-evil-corp.webp",
+  "size": 7190,
+  "url": "/__l5e/assets-v1/2ff52ada-5175-4dc3-958d-5909037c892d/ninja-vs-evil-corp.webp",
+  "version": 1
 }

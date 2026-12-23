@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "80b2b2d4-c8e4-4f8e-904e-6e7caafc519b",
-  "project_id": "48fdd501-394e-4ed4-a738-ed4d545ded68",
-  "url": "/__l5e/assets-v1/80b2b2d4-c8e4-4f8e-904e-6e7caafc519b/duck-life.webp",
-  "r2_key": "a/v1/48fdd501-394e-4ed4-a738-ed4d545ded68/80b2b2d4-c8e4-4f8e-904e-6e7caafc519b/duck-life.webp",
-  "original_filename": "duck-life.webp",
-  "size": 5230,
   "content_type": "image/webp",
-  "created_at": "2026-12-23T14:19:26Z"
+  "created_at": "2026-12-23T14:19:26Z",
+  "original_filename": "duck-life.webp",
+  "project_id": "fd00dee4-f5db-4980-b2e5-0b809fd3b29f",
+  "r2_key": "a/v1/fd00dee4-f5db-4980-b2e5-0b809fd3b29f/80b2b2d4-c8e4-4f8e-904e-6e7caafc519b/duck-life.webp",
+  "size": 5230,
+  "url": "/__l5e/assets-v1/80b2b2d4-c8e4-4f8e-904e-6e7caafc519b/duck-life.webp",
+  "version": 1
 }

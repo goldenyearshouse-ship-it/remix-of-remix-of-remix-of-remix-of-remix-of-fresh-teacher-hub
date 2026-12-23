@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "f1aaac24-9725-449b-8b23-ba436431f471",
-  "project_id": "48fdd501-394e-4ed4-a738-ed4d545ded68",
-  "url": "/__l5e/assets-v1/f1aaac24-9725-449b-8b23-ba436431f471/weave-silk.webp",
-  "r2_key": "a/v1/48fdd501-394e-4ed4-a738-ed4d545ded68/f1aaac24-9725-449b-8b23-ba436431f471/weave-silk.webp",
-  "original_filename": "weave-silk.webp",
-  "size": 10348,
   "content_type": "image/webp",
-  "created_at": "2026-12-23T14:19:46Z"
+  "created_at": "2026-12-23T14:19:46Z",
+  "original_filename": "weave-silk.webp",
+  "project_id": "fd00dee4-f5db-4980-b2e5-0b809fd3b29f",
+  "r2_key": "a/v1/fd00dee4-f5db-4980-b2e5-0b809fd3b29f/f1aaac24-9725-449b-8b23-ba436431f471/weave-silk.webp",
+  "size": 10348,
+  "url": "/__l5e/assets-v1/f1aaac24-9725-449b-8b23-ba436431f471/weave-silk.webp",
+  "version": 1
 }

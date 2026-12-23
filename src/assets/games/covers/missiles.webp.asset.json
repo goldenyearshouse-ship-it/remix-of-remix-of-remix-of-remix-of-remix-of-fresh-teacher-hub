@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "5e91a6d8-0c4d-41d4-ab6e-cc46f38dbcb2",
-  "project_id": "48fdd501-394e-4ed4-a738-ed4d545ded68",
-  "url": "/__l5e/assets-v1/5e91a6d8-0c4d-41d4-ab6e-cc46f38dbcb2/missiles.webp",
-  "r2_key": "a/v1/48fdd501-394e-4ed4-a738-ed4d545ded68/5e91a6d8-0c4d-41d4-ab6e-cc46f38dbcb2/missiles.webp",
-  "original_filename": "missiles.webp",
-  "size": 4734,
   "content_type": "image/webp",
-  "created_at": "2026-12-23T14:19:35Z"
+  "created_at": "2026-12-23T14:19:35Z",
+  "original_filename": "missiles.webp",
+  "project_id": "fd00dee4-f5db-4980-b2e5-0b809fd3b29f",
+  "r2_key": "a/v1/fd00dee4-f5db-4980-b2e5-0b809fd3b29f/5e91a6d8-0c4d-41d4-ab6e-cc46f38dbcb2/missiles.webp",
+  "size": 4734,
+  "url": "/__l5e/assets-v1/5e91a6d8-0c4d-41d4-ab6e-cc46f38dbcb2/missiles.webp",
+  "version": 1
 }

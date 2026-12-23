@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "ced9d848-1fbe-442e-b090-18fa2a1109e8",
-  "project_id": "48fdd501-394e-4ed4-a738-ed4d545ded68",
-  "url": "/__l5e/assets-v1/ced9d848-1fbe-442e-b090-18fa2a1109e8/my-rusty-submarine.webp",
-  "r2_key": "a/v1/48fdd501-394e-4ed4-a738-ed4d545ded68/ced9d848-1fbe-442e-b090-18fa2a1109e8/my-rusty-submarine.webp",
-  "original_filename": "my-rusty-submarine.webp",
-  "size": 5180,
   "content_type": "image/webp",
-  "created_at": "2026-12-23T14:19:35Z"
+  "created_at": "2026-12-23T14:19:35Z",
+  "original_filename": "my-rusty-submarine.webp",
+  "project_id": "fd00dee4-f5db-4980-b2e5-0b809fd3b29f",
+  "r2_key": "a/v1/fd00dee4-f5db-4980-b2e5-0b809fd3b29f/ced9d848-1fbe-442e-b090-18fa2a1109e8/my-rusty-submarine.webp",
+  "size": 5180,
+  "url": "/__l5e/assets-v1/ced9d848-1fbe-442e-b090-18fa2a1109e8/my-rusty-submarine.webp",
+  "version": 1
 }

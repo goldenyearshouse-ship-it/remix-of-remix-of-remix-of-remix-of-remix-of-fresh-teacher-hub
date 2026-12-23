@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "743a1784-84c7-4b61-a3f8-6cc06ea7ce15",
-  "project_id": "48fdd501-394e-4ed4-a738-ed4d545ded68",
-  "url": "/__l5e/assets-v1/743a1784-84c7-4b61-a3f8-6cc06ea7ce15/riddle-school-2.webp",
-  "r2_key": "a/v1/48fdd501-394e-4ed4-a738-ed4d545ded68/743a1784-84c7-4b61-a3f8-6cc06ea7ce15/riddle-school-2.webp",
-  "original_filename": "riddle-school-2.webp",
-  "size": 5816,
   "content_type": "image/webp",
-  "created_at": "2026-12-23T14:19:39Z"
+  "created_at": "2026-12-23T14:19:39Z",
+  "original_filename": "riddle-school-2.webp",
+  "project_id": "fd00dee4-f5db-4980-b2e5-0b809fd3b29f",
+  "r2_key": "a/v1/fd00dee4-f5db-4980-b2e5-0b809fd3b29f/743a1784-84c7-4b61-a3f8-6cc06ea7ce15/riddle-school-2.webp",
+  "size": 5816,
+  "url": "/__l5e/assets-v1/743a1784-84c7-4b61-a3f8-6cc06ea7ce15/riddle-school-2.webp",
+  "version": 1
 }
