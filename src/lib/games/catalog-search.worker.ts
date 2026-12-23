@@ -1,4 +1,4 @@
-import type { CatalogGameSummary, SearchIndexEntry } from "./catalog-shared";
+import { decodeSearchEntry, type CatalogGameSummary, type SearchIndex } from "./catalog-shared";
 
 type SearchRequest = {
   id: number;
@@ -16,38 +16,46 @@ const scope = self as unknown as {
   postMessage: (message: SearchResponse) => void;
 };
 
-let indexPromise: Promise<SearchIndexEntry[]> | null = null;
+let indexPromise: Promise<SearchIndex> | null = null;
 
 function loadIndex() {
-  indexPromise ??= fetch("/fresh-games/data/catalog/search-index.json").then((response) => {
+  indexPromise ??= fetch("/fresh-games/data/catalog/search.json").then((response) => {
     if (!response.ok) throw new Error("Search index unavailable");
-    return response.json() as Promise<SearchIndexEntry[]>;
+    return response.json() as Promise<SearchIndex>;
   });
   return indexPromise;
 }
 
-function searchIndex(entries: SearchIndexEntry[], query: string) {
-  const terms = query.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 8);
-  const matches: Array<{ item: CatalogGameSummary; score: number }> = [];
+function searchIndex({ categories, games }: SearchIndex, query: string) {
+  const normalizedQuery = query.toLowerCase();
+  const terms = normalizedQuery.split(/\s+/).filter(Boolean).slice(0, 8);
+  const firstTerm = terms[0] ?? "";
+  const normalizedCategories = categories.map((category) => category.toLowerCase());
+  const matches: Array<{ index: number; title: string; score: number }> = [];
 
-  for (const [slug, title, category, thumbnail] of entries) {
-    const normalizedTitle = title.toLowerCase();
-    const haystack = `${normalizedTitle} ${category.toLowerCase()}`;
+  for (let index = 0; index < games.length; index += 1) {
+    const entry = games[index];
+    if (!entry) continue;
+    const normalizedTitle = entry[0].toLowerCase();
+    const haystack = `${normalizedTitle} ${normalizedCategories[entry[1]] ?? ""}`;
     if (!terms.every((term) => haystack.includes(term))) continue;
-    const score = normalizedTitle === query.toLowerCase()
+    const score = normalizedTitle === normalizedQuery
       ? 0
-      : normalizedTitle.startsWith(terms[0] ?? "")
+      : normalizedTitle.startsWith(firstTerm)
         ? 1
-        : normalizedTitle.includes(terms[0] ?? "")
+        : normalizedTitle.includes(firstTerm)
           ? 2
           : 3;
-    matches.push({ item: { slug, title, category, thumbnail: thumbnail || null }, score });
+    matches.push({ index, title: entry[0], score });
   }
 
-  return matches
-    .sort((a, b) => a.score - b.score || a.item.title.localeCompare(b.item.title))
-    .slice(0, 60)
-    .map((match) => match.item);
+  // Only the shown matches are expanded into full cards.
+  const items: CatalogGameSummary[] = [];
+  for (const match of matches.sort((a, b) => a.score - b.score || a.title.localeCompare(b.title)).slice(0, 60)) {
+    const entry = games[match.index];
+    if (entry) items.push(decodeSearchEntry(entry, categories));
+  }
+  return items;
 }
 
 scope.onmessage = async (event) => {

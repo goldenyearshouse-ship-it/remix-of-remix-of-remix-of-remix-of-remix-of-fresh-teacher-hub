@@ -4,21 +4,9 @@ import {
   ErrorComponentProps,
   Link,
   notFound,
-  useNavigate,
   useRouter,
 } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  ArrowUp,
-  Expand,
-  Gamepad2,
-  History,
-  Home,
-  RefreshCw,
-  Shuffle,
-  Snowflake,
-  Sparkles,
-} from "lucide-react";
+import { ArrowLeft, ArrowUp, Expand, Gamepad2, Play, RefreshCw } from "lucide-react";
 
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { gamePageQueryOptions } from "@/lib/games/catalog";
@@ -59,15 +47,17 @@ export const Route = createFileRoute("/games/game/$slug")({
 
 function GameRoute() {
   const { slug } = Route.useParams();
-  const { data: { game, related, total } } = useSuspenseQuery(gamePageQueryOptions(slug));
+  const { data: { game, related } } = useSuspenseQuery(gamePageQueryOptions(slug));
   if (!game) return <main className="game-player-missing"><h1>Game not in the catalog</h1><p>No exact playable source was found for this title. We won’t substitute another game.</p><Link to="/games">Browse all games</Link>{related.map((item) => <Link key={item.slug} to="/games/game/$slug" params={{ slug: item.slug }}>{item.title}</Link>)}</main>;
-  return <GamePage key={game.slug} game={game} related={related} total={total} />;
+  return <GamePage key={game.slug} game={game} related={related} />;
 }
 
-function GamePage({ game, related, total }: { game: Game; related: CatalogGameSummary[]; total: number }) {
-  const navigate = useNavigate();
+function GamePage({ game, related }: { game: Game; related: CatalogGameSummary[] }) {
   const playerRef = useRef<HTMLDivElement>(null);
   const frameUrl = getGameFrameUrl(game);
+  // A game can weigh tens of megabytes, so nothing is fetched from its provider until
+  // the visitor taps Play.
+  const [started, setStarted] = useState(false);
   const [frameLoaded, setFrameLoaded] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [notice, setNotice] = useState("");
@@ -95,10 +85,10 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
   const playable = frameUrl !== null;
 
   useEffect(() => {
-    if (!frameUrl || frameLoaded || frameFailed) return;
+    if (!frameUrl || !started || frameLoaded || frameFailed) return;
     const timeout = window.setTimeout(() => setFrameFailed(true), 30_000);
     return () => window.clearTimeout(timeout);
-  }, [frameUrl, frameLoaded, frameFailed, reloadKey]);
+  }, [frameUrl, started, frameLoaded, frameFailed, reloadKey]);
 
   const replay = () => {
     setFrameFailed(false);
@@ -116,12 +106,6 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
     }
   };
 
-  const playRandom = () => {
-    const choices = related.filter((item) => item.slug !== game.slug);
-    const next = choices[Math.floor(Math.random() * choices.length)];
-    if (next) void navigate({ to: "/games/game/$slug", params: { slug: next.slug } });
-  };
-
   return (
     <div className="game-player-shell">
       <main className="game-player-main" id="main-content">
@@ -131,7 +115,19 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
         <section className="game-player-panel" ref={playerRef} aria-label={`${game.title} player`}>
         <div className="game-player-stage">
           <button type="button" className="game-player-exit-fullscreen" onClick={() => void fullscreen()}>Exit fullscreen</button>
-          {frameUrl ? (
+          {frameUrl && !started ? (
+            <div className="game-player-poster">
+              {game.thumbnail && <img src={game.thumbnail} alt="" width="640" height="480" fetchPriority="high" />}
+              <div className="game-player-poster-shade" />
+              <div className="game-player-poster-content">
+                {game.thumbnail
+                  ? <img className="game-player-start-cover" src={game.thumbnail} alt={`${game.title} cover`} width="512" height="384" />
+                  : <Gamepad2 className="game-player-placeholder-icon" size={76} aria-hidden="true" />}
+                <h2>{game.title}</h2>
+                <button type="button" className="game-player-play" onClick={() => setStarted(true)}><Play size={20} fill="currentColor" aria-hidden="true" /> Play now</button>
+              </div>
+            </div>
+          ) : frameUrl ? (
             <>
               {!frameLoaded && <div className="game-player-loading" role="status"><RefreshCw className="game-player-spin" size={28} /><span>Loading {game.title}…</span></div>}
               <iframe
@@ -176,7 +172,7 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
 
         <div className="game-player-toolbar" aria-label="Game controls">
           <span className="game-player-toolbar-title">{game.title}</span>
-          <button type="button" onClick={() => void fullscreen()} disabled={!frameUrl}><Expand size={18} /> Fullscreen</button>
+          <button type="button" onClick={() => void fullscreen()} disabled={!frameUrl || !started}><Expand size={18} /> Fullscreen</button>
         </div>
         </section>
         <div className="game-player-heading">

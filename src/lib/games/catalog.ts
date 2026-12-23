@@ -3,8 +3,10 @@ import { queryOptions } from "@tanstack/react-query";
 import { getCatalogManifestFn, getCatalogPageFn, getGamePageFn } from "./catalog.functions";
 import { createCatalogReader } from "./catalog-reader";
 
-// GitHub Pages builds (site URL on github.io) have no server, so the browser reads the
-// same public catalog files directly; the normal app goes through server functions.
+// Lists are read as plain files in the browser, so a phone keeps them and pays for each
+// list once; the server reads the same files while it renders the first page. GitHub Pages
+// builds (site URL on github.io) have no server, so there the game page is read that way too.
+const SERVER = import.meta.env.SSR;
 const STATIC = String(import.meta.env["VITE_PUBLIC_SITE_URL"] ?? "").includes("github.io");
 const browserCatalog = createCatalogReader(async <T,>(pathname: string) => {
   const response = await fetch(pathname, { headers: { Accept: "application/json" } });
@@ -19,19 +21,19 @@ export function catalogPageQueryOptions(collection: string, page = 1) {
   return queryOptions({
     queryKey: ["catalog", "page", collection, page],
     queryFn: () => {
-      if (!STATIC) return getCatalogPageFn({ data: { collection, page } });
+      if (SERVER) return getCatalogPageFn({ data: { collection, page } });
       if (!collectionPattern.test(collection) || !Number.isInteger(page) || page < 1) throw new Error("Invalid catalog request");
       return browserCatalog.readCatalogPage(collection, page);
     },
     staleTime: Number.POSITIVE_INFINITY,
-    gcTime: 30_000,
+    gcTime: 5 * 60_000,
   });
 }
 
 export function catalogManifestQueryOptions() {
   return queryOptions({
     queryKey: ["catalog", "manifest"],
-    queryFn: () => (STATIC ? browserCatalog.readCatalogManifest() : getCatalogManifestFn()),
+    queryFn: () => (SERVER ? getCatalogManifestFn() : browserCatalog.readCatalogManifest()),
     staleTime: Number.POSITIVE_INFINITY,
   });
 }
@@ -45,6 +47,6 @@ export function gamePageQueryOptions(slug: string) {
       return browserCatalog.readGamePage(slug);
     },
     staleTime: Number.POSITIVE_INFINITY,
-    gcTime: 30_000,
+    gcTime: 5 * 60_000,
   });
 }

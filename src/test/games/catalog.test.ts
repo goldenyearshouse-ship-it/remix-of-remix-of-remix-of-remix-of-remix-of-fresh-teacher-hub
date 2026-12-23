@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getRequest } from "@tanstack/react-start/server";
 
@@ -7,7 +7,7 @@ vi.mock("@tanstack/react-start/server", () => ({
 }));
 
 import { readCatalogManifest, readGamePage } from "@/lib/games/catalog.server";
-import { gameShardKey } from "@/lib/games/catalog-shared";
+import { decodeSearchEntry, gameShardKey, type SearchIndex } from "@/lib/games/catalog-shared";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -78,8 +78,8 @@ describe("sharded player catalog", () => {
     expect(result.game?.title).toBe("Bolt Pop! Screw Puzzle");
     expect(result.game?.embedUrl).toBe("https://html5.gamemonetize.co/kewz7xpg8t1madcp5kpei1xbxygtuu5j/");
     expect(result.total).toBe(39596);
-    expect(calls.filter((path) => path.startsWith("/fresh-games/data/games/"))).toEqual(["/fresh-games/data/games/bo.json"]);
-    expect(calls).not.toContain("/fresh-games/data/catalog/search-index.json");
+    expect(calls.filter((path) => path.startsWith("/fresh-games/data/games/"))).toEqual([`/fresh-games/data/games/${gameShardKey("bolt-pop-screw-puzzle")}.json`]);
+    expect(calls).not.toContain("/fresh-games/data/catalog/search.json");
     expect(result.related).toHaveLength(6);
     expect(result.related.some((item) => item.slug === result.game?.slug)).toBe(false);
   });
@@ -93,20 +93,47 @@ describe("sharded player catalog", () => {
 
   it("loads an exact MacVG game from a single detail shard", async () => {
     const calls = useCatalogFiles();
-    const index = JSON.parse(readFileSync("public/fresh-games/data/catalog/search-index.json", "utf8")) as string[][];
-    const match = index.find((item) => item[1] === "Retro Bowl" && item[0]?.includes("macvg"));
-    const slug = match?.[0] ?? "retro-bowl";
-    const result = await readGamePage(slug);
+    const result = await readGamePage("retro-bowl");
     expect(result.game?.provider).toBe("MacVG");
     expect(result.game?.embedUrl).toBe("https://macvg-games.github.io/driving-games/retro-bowl/");
     expect(calls.filter((path) => path.startsWith("/fresh-games/data/games/"))).toHaveLength(1);
-    expect(calls).not.toContain("/fresh-games/data/catalog/search-index.json");
+    expect(calls).not.toContain("/fresh-games/data/catalog/search.json");
   });
 
   it("keeps browse pages limited to 48 summaries", () => {
     const page = JSON.parse(readFileSync("public/fresh-games/data/catalog/browse/all/1.json", "utf8"));
     expect(page.items).toHaveLength(48);
     expect(page.items.every((item: Record<string, unknown>) => !("embedUrl" in item) && !("description" in item))).toBe(true);
-    expect(gameShardKey("bolt-pop-screw-puzzle")).toBe("bo");
   });
+
+  it("keeps every game detail file small enough for a slow connection", () => {
+    const files = readdirSync("public/fresh-games/data/games");
+    expect(files).toContain(`${gameShardKey("bolt-pop-screw-puzzle")}.json`);
+    expect(Math.max(...files.map((file) => statSync(`public/fresh-games/data/games/${file}`).size))).toBeLessThan(60_000);
+  });
+
+  it("serves no full-size provider cover anywhere in the catalog", () => {
+    const search = readFileSync("public/fresh-games/data/catalog/search.json", "utf8");
+    const firstPage = readFileSync("public/fresh-games/data/catalog/browse/all/1.json", "utf8");
+    expect(search).not.toContain("macvg-games.github.io");
+    expect(firstPage).not.toContain("macvg-games.github.io");
+  });
+
+  it("expands compact search rows into the same cards the lists show", () => {
+    const { categories, games } = JSON.parse(readFileSync("public/fresh-games/data/catalog/search.json", "utf8")) as SearchIndex;
+    expect(games).toHaveLength(39596);
+    const tetris = games.find((entry) => entry[0] === "Tetris");
+    expect(tetris && decodeSearchEntry(tetris, categories)).toEqual({
+      slug: "tetris",
+      title: "Tetris",
+      category: "Puzzle",
+      thumbnail: "https://img.gamemonetize.com/g8zgstvqwtavxjr39z275w6vbevvpwv6/512x384.jpg",
+    });
+    const local = games.find((entry) => entry[0] === "Subway Surfers");
+    expect(local && decodeSearchEntry(local, categories).thumbnail).toMatch(/^\/__l5e\/assets-v1\/.+\.webp$/);
+    const page = JSON.parse(readFileSync("public/fresh-games/data/catalog/browse/all/1.json", "utf8")) as { items: Array<{ slug: string }> };
+    const slugs = new Set(games.map((entry) => decodeSearchEntry(entry, categories).slug));
+    expect(page.items.every((item) => slugs.has(item.slug))).toBe(true);
+  });
+});
 });

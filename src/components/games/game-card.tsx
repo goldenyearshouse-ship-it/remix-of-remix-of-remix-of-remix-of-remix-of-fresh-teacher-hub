@@ -2,11 +2,27 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Gamepad2 } from "lucide-react";
 
-import type { CatalogGameSummary } from "@/lib/games/catalog-shared";
+import { coverFillsCard, type CatalogGameSummary } from "@/lib/games/catalog-shared";
+import { useNearViewport } from "@/lib/games/near-viewport";
 
-export function GameCard({ game, index }: { game: CatalogGameSummary; index: number }) {
+// Cards this early in a list sit at the top of the screen, so their covers are requested
+// straight away; the rest wait until they are scrolled near.
+const IMMEDIATE_CARDS = 6;
+
+type GameCardProps = {
+  game: CatalogGameSummary;
+  index: number;
+  /** Set where the picture area is not the cover's 4:3 shape, so the blurred fill shows. */
+  backdrop?: boolean;
+};
+
+export function GameCard({ game, index, backdrop = false }: GameCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
-  const showImage = game.thumbnail && !imageFailed;
+  const [imageRef, near] = useNearViewport<HTMLDivElement>(index < IMMEDIATE_CARDS);
+  const hasImage = Boolean(game.thumbnail) && !imageFailed;
+  // The blurred copy only shows around a cover that does not fill its card; drawing it
+  // behind every card makes scrolling stutter on low-cost phones.
+  const showBackdrop = backdrop || !coverFillsCard(game.thumbnail);
 
   return (
     <Link
@@ -16,20 +32,22 @@ export function GameCard({ game, index }: { game: CatalogGameSummary; index: num
       aria-label={game.title}
       data-testid={`game-card-${game.slug}`}
     >
-      <div className="portal-game-card-image">
-        {showImage ? (
+      <div className="portal-game-card-image" ref={imageRef}>
+        {hasImage ? near && (
           <>
-            <img
-              className="portal-game-card-backdrop"
-              src={game.thumbnail ?? undefined}
-              alt=""
-              aria-hidden="true"
-              width={512}
-              height={384}
-              loading={index === 0 ? "eager" : "lazy"}
-              decoding="async"
-              onError={() => setImageFailed(true)}
-            />
+            {showBackdrop && (
+              <img
+                className="portal-game-card-backdrop"
+                src={game.thumbnail ?? undefined}
+                alt=""
+                aria-hidden="true"
+                width={512}
+                height={384}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+                onError={() => setImageFailed(true)}
+              />
+            )}
             <img
               className="portal-game-card-foreground"
               src={game.thumbnail ?? undefined}
