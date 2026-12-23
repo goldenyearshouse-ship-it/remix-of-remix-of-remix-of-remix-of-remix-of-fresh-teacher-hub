@@ -5,6 +5,10 @@ import { homepageShelves, homepageClassNames } from '@/data/homepage-shelves';
 import repairCSS from '../styles/import-repairs.css?raw';
 import capturedCssUrl from '../styles/captured.css?url';
 import { jsonLd, LOGO_URL, pageMeta, SITE_NAME, SITE_URL } from '@/lib/site';
+import { isChristmasSeason } from '@/lib/christmas';
+import christmasSongUrl from '@/assets/xmasong.mp3?url';
+
+const DOOR_CREAK_URL = 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/e1d1cbfa-6e74-41bd-ae2a-a1dfcccd56f8/door.mp3';
 
 // Read by search engines and screen readers; the door animation stays the visible first screen.
 const visuallyHidden = { position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 } as const;
@@ -110,7 +114,7 @@ function Index() {
         </span>)}
         </div>)}
       </div>
-      <audio ref={audio} id="audiocracker" src="https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/e1d1cbfa-6e74-41bd-ae2a-a1dfcccd56f8/door.mp3" preload="auto" suppressHydrationWarning />
+      <audio ref={audio} id="audiocracker" src={isChristmasSeason(new Date()) ? christmasSongUrl : DOOR_CREAK_URL} preload="auto" suppressHydrationWarning />
     </div>
   </div>;
 }

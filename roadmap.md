@@ -26,3 +26,8 @@
 
 - [x] Match Munowatch's hanging string, glowing lights and snowflakes without star, gift or tree icons.
 - [x] Check desktop and phone appearance and reduced-motion behavior.
+
+# Festive library sound
+
+- [x] Play the uploaded Christmas song instead of the door creak from December 18 through January 5; retain the creak outside the season.
+- [x] Keep the song as a project-local asset, not in Lovable Cloud or hosted asset storage, and recheck playback.

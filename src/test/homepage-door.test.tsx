@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Route } from '@/routes/index';
+import christmasSongUrl from '@/assets/xmasong.mp3?url';
 
 const Index = Route.options.component!;
 
@@ -23,6 +24,25 @@ function mountDoor() {
 }
 
 describe('Homepage door gestures', () => {
+  it.each([
+    ['the first festive day', new Date(2026, 11, 18)],
+    ['Christmas', new Date(2026, 11, 25)],
+    ['the last festive day', new Date(2027, 0, 5)],
+  ])('uses the Christmas song on %s', (_label, date) => {
+    vi.setSystemTime(date);
+    mountDoor();
+    expect(document.getElementById('audiocracker')).toHaveAttribute('src', christmasSongUrl);
+  });
+
+  it.each([
+    ['the day before the festive season', new Date(2026, 11, 17)],
+    ['the day after the festive season', new Date(2027, 0, 6)],
+  ])('keeps the door creak on %s', (_label, date) => {
+    vi.setSystemTime(date);
+    mountDoor();
+    expect(document.getElementById('audiocracker')?.getAttribute('src')).toContain('/door.mp3');
+  });
+
   it.each(['click', 'touchEnd'] as const)('plays the opening sound on %s even after an early playback attempt', (gesture) => {
     const { door } = mountDoor();
     const audio = document.getElementById('audiocracker');
