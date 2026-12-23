@@ -77,3 +77,10 @@ use the editor.
 
 ## R2 migration tooling
 - Keep migration tooling isolated in scripts/r2-migration and manually dispatched GitHub workflows; credentials belong only in Actions secrets, and upload/thumbnail object keys must match the app resolvers.
+
+## Fresh Games
+- Fresh Games is the fourth app section, mounted under /games (src/routes/games*.tsx, src/components/games, src/lib/games, src/styles/games) with its public files under public/fresh-games; namespacing keeps its routes, catalog data and fonts from colliding with the Library's.
+- Game catalog reads go through createCatalogReader (src/lib/games/catalog-reader.ts): server functions read the files through the asset binding, and github.io builds read the same files from the browser, since Pages has no server.
+- Section stylesheets load from src/styles.css, and Fresh Games' design tokens are scoped to html[data-app="games"]; section layouts switch off every other local stylesheet, so a stylesheet imported from a component would be muted.
+- Fresh Games keeps its own data-theme switch and never takes the shared dark class (src/lib/theme.ts), so its imported look does not depend on another section's theme choice.
+
