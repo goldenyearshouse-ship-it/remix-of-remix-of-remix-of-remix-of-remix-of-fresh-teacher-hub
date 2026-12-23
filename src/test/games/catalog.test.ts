@@ -136,4 +136,3 @@ describe("sharded player catalog", () => {
     expect(page.items.every((item) => slugs.has(item.slug))).toBe(true);
   });
 });
-});

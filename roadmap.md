@@ -10,7 +10,8 @@
 
 # Fresh Games speed-up (low-data visitors)
 
-- [ ] Small copies of the 450 oversized covers, used everywhere in the catalog.
-- [ ] Cards: no blurred second picture when the cover already fills the card; pictures load only near the screen.
-- [ ] Smaller search list and much smaller game detail files; lists read as files the phone can keep.
-- [ ] Game page shows the cover with a Play button; the game downloads only after the tap (owner's choice, like hahagames.com).
+- [x] Small copies of the 450 oversized covers, used everywhere in the catalog (4.9 MB combined).
+- [x] Cards: no blurred second picture when the cover already fills the card; later pictures load only near the screen.
+- [x] Smaller search list (about 1.35 MB compressed, only on search) and game detail files under 39 KB; browser lists read as static files. Persistent cache reuse depends on hosting headers and is not guaranteed.
+- [x] Game page shows the cover with a Play button; no provider request or iframe before the tap. Verified on desktop and phone, including throttled phone search.
+- [ ] End-to-end third-party gameplay remains unverified: Tetris provider responds successfully, but the initial frame was blank in the check. Other providers and devices require real gameplay checks.
