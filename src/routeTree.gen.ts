@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FreshflixRouteImport } from './routes/freshflix'
+import { Route as GamesRouteImport } from './routes/games'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RadioRouteImport } from './routes/radio'
 import { Route as SearchRouteImport } from './routes/search'
@@ -92,6 +93,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
 const FreshflixRoute = FreshflixRouteImport.update({
   id: '/freshflix',
   path: '/freshflix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -175,14 +181,14 @@ const FreshflixWatchlistRoute = FreshflixWatchlistRouteImport.update({
   getParentRoute: () => FreshflixRoute,
 } as any)
 const GamesIndexRoute = GamesIndexRouteImport.update({
-  id: '/games/',
-  path: '/games/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => GamesRoute,
 } as any)
 const GamesHistoryRoute = GamesHistoryRouteImport.update({
-  id: '/games/history',
-  path: '/games/history',
-  getParentRoute: () => rootRouteImport,
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => GamesRoute,
 } as any)
 const MoreRepoRoute = MoreRepoRouteImport.update({
   id: '/more/$repo',
@@ -290,24 +296,24 @@ const FreshflixTvIdRoute = FreshflixTvIdRouteImport.update({
   getParentRoute: () => FreshflixRoute,
 } as any)
 const GamesCategorySlugRoute = GamesCategorySlugRouteImport.update({
-  id: '/games/category/$slug',
-  path: '/games/category/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => GamesRoute,
 } as any)
 const GamesGameSlugRoute = GamesGameSlugRouteImport.update({
-  id: '/games/game/$slug',
-  path: '/games/game/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/game/$slug',
+  path: '/game/$slug',
+  getParentRoute: () => GamesRoute,
 } as any)
 const GamesTagsChristmasRoute = GamesTagsChristmasRouteImport.update({
-  id: '/games/tags/christmas',
-  path: '/games/tags/christmas',
-  getParentRoute: () => rootRouteImport,
+  id: '/tags/christmas',
+  path: '/tags/christmas',
+  getParentRoute: () => GamesRoute,
 } as any)
 const GamesTagsWinterRoute = GamesTagsWinterRouteImport.update({
-  id: '/games/tags/winter',
-  path: '/games/tags/winter',
-  getParentRoute: () => rootRouteImport,
+  id: '/tags/winter',
+  path: '/tags/winter',
+  getParentRoute: () => GamesRoute,
 } as any)
 const RadioArtistArtistIdRoute = RadioArtistArtistIdRouteImport.update({
   id: '/artist/$artistId',
@@ -343,6 +349,7 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/freshflix': typeof FreshflixRouteWithChildren
+  '/games': typeof GamesRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/radio': typeof RadioRouteWithChildren
   '/search': typeof SearchRoute
@@ -454,6 +461,7 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/freshflix': typeof FreshflixRouteWithChildren
+  '/games': typeof GamesRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/radio': typeof RadioRouteWithChildren
   '/search': typeof SearchRoute
@@ -512,6 +520,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/disclaimer'
     | '/freshflix'
+    | '/games'
     | '/privacy'
     | '/radio'
     | '/search'
@@ -622,6 +631,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/disclaimer'
     | '/freshflix'
+    | '/games'
     | '/privacy'
     | '/radio'
     | '/search'
@@ -679,22 +689,17 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
   FreshflixRoute: typeof FreshflixRouteWithChildren
+  GamesRoute: typeof GamesRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   RadioRoute: typeof RadioRouteWithChildren
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   DocSlugRoute: typeof DocSlugRoute
-  GamesHistoryRoute: typeof GamesHistoryRoute
   MoreRepoRoute: typeof MoreRepoRoute
   NewDocumentsCategoryRoute: typeof NewDocumentsCategoryRoute
-  GamesIndexRoute: typeof GamesIndexRoute
   ApiPublicMovieDataRoute: typeof ApiPublicMovieDataRoute
   ApiPublicTestDocumentRoute: typeof ApiPublicTestDocumentRoute
-  GamesCategorySlugRoute: typeof GamesCategorySlugRoute
-  GamesGameSlugRoute: typeof GamesGameSlugRoute
-  GamesTagsChristmasRoute: typeof GamesTagsChristmasRoute
-  GamesTagsWinterRoute: typeof GamesTagsWinterRoute
   ApiPublicTestDocumentNameRoute: typeof ApiPublicTestDocumentNameRoute
 }
 
@@ -740,6 +745,13 @@ declare module '@tanstack/react-router' {
       path: '/freshflix'
       fullPath: '/freshflix'
       preLoaderRoute: typeof FreshflixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -856,17 +868,17 @@ declare module '@tanstack/react-router' {
     }
     '/games/': {
       id: '/games/'
-      path: '/games'
+      path: '/'
       fullPath: '/games/'
       preLoaderRoute: typeof GamesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GamesRoute
     }
     '/games/history': {
       id: '/games/history'
-      path: '/games/history'
+      path: '/history'
       fullPath: '/games/history'
       preLoaderRoute: typeof GamesHistoryRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GamesRoute
     }
     '/more/$repo': {
       id: '/more/$repo'
@@ -1017,31 +1029,31 @@ declare module '@tanstack/react-router' {
     }
     '/games/category/$slug': {
       id: '/games/category/$slug'
-      path: '/games/category/$slug'
+      path: '/category/$slug'
       fullPath: '/games/category/$slug'
       preLoaderRoute: typeof GamesCategorySlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GamesRoute
     }
     '/games/game/$slug': {
       id: '/games/game/$slug'
-      path: '/games/game/$slug'
+      path: '/game/$slug'
       fullPath: '/games/game/$slug'
       preLoaderRoute: typeof GamesGameSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GamesRoute
     }
     '/games/tags/christmas': {
       id: '/games/tags/christmas'
-      path: '/games/tags/christmas'
+      path: '/tags/christmas'
       fullPath: '/games/tags/christmas'
       preLoaderRoute: typeof GamesTagsChristmasRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GamesRoute
     }
     '/games/tags/winter': {
       id: '/games/tags/winter'
-      path: '/games/tags/winter'
+      path: '/tags/winter'
       fullPath: '/games/tags/winter'
       preLoaderRoute: typeof GamesTagsWinterRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GamesRoute
     }
     '/radio/artist/$artistId': {
       id: '/radio/artist/$artistId'
@@ -1121,6 +1133,26 @@ const FreshflixRouteWithChildren = FreshflixRoute._addFileChildren(
   FreshflixRouteChildren,
 )
 
+interface GamesRouteChildren {
+  GamesHistoryRoute: typeof GamesHistoryRoute
+  GamesIndexRoute: typeof GamesIndexRoute
+  GamesCategorySlugRoute: typeof GamesCategorySlugRoute
+  GamesGameSlugRoute: typeof GamesGameSlugRoute
+  GamesTagsChristmasRoute: typeof GamesTagsChristmasRoute
+  GamesTagsWinterRoute: typeof GamesTagsWinterRoute
+}
+
+const GamesRouteChildren: GamesRouteChildren = {
+  GamesHistoryRoute: GamesHistoryRoute,
+  GamesIndexRoute: GamesIndexRoute,
+  GamesCategorySlugRoute: GamesCategorySlugRoute,
+  GamesGameSlugRoute: GamesGameSlugRoute,
+  GamesTagsChristmasRoute: GamesTagsChristmasRoute,
+  GamesTagsWinterRoute: GamesTagsWinterRoute,
+}
+
+const GamesRouteWithChildren = GamesRoute._addFileChildren(GamesRouteChildren)
+
 interface RadioRouteChildren {
   RadioAboutRoute: typeof RadioAboutRoute
   RadioArtistsRoute: typeof RadioArtistsRoute
@@ -1168,22 +1200,17 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   DisclaimerRoute: DisclaimerRoute,
   FreshflixRoute: FreshflixRouteWithChildren,
+  GamesRoute: GamesRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   RadioRoute: RadioRouteWithChildren,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   DocSlugRoute: DocSlugRoute,
-  GamesHistoryRoute: GamesHistoryRoute,
   MoreRepoRoute: MoreRepoRoute,
   NewDocumentsCategoryRoute: NewDocumentsCategoryRoute,
-  GamesIndexRoute: GamesIndexRoute,
   ApiPublicMovieDataRoute: ApiPublicMovieDataRoute,
   ApiPublicTestDocumentRoute: ApiPublicTestDocumentRoute,
-  GamesCategorySlugRoute: GamesCategorySlugRoute,
-  GamesGameSlugRoute: GamesGameSlugRoute,
-  GamesTagsChristmasRoute: GamesTagsChristmasRoute,
-  GamesTagsWinterRoute: GamesTagsWinterRoute,
   ApiPublicTestDocumentNameRoute: ApiPublicTestDocumentNameRoute,
 }
 export const routeTree = rootRouteImport

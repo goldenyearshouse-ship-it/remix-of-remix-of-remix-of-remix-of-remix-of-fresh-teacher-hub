@@ -1,14 +1,6 @@
 import { getRequest } from "@tanstack/react-start/server";
 
-import {
-  categoryCollection,
-  gameShardKey,
-  type CatalogManifest,
-  type CatalogPage,
-  type GamePageData,
-} from "./catalog-shared";
-import type { Game } from "./games";
-import { canEmbedGame } from "./game-embed";
+import { createCatalogReader } from "./catalog-reader";
 
 type AssetBinding = {
   fetch: (input: Request) => Promise<Response>;
@@ -43,44 +35,4 @@ async function readStaticJson<T>(pathname: string): Promise<T | null> {
   return (await response.json()) as T;
 }
 
-export async function readCatalogPage(collection: string, page: number) {
-  return readStaticJson<CatalogPage>(`/data/catalog/browse/${collection}/${page}.json`);
-}
-
-export async function readCatalogManifest() {
-  const manifest = await readStaticJson<CatalogManifest>("/data/catalog/manifest.json");
-  if (!manifest) throw new Error("The game catalog is unavailable");
-  return manifest;
-}
-
-export async function readGamePage(slug: string): Promise<GamePageData> {
-  const [manifest, shard] = await Promise.all([
-    readCatalogManifest(),
-    readStaticJson<Record<string, Game>>(`/data/games/${gameShardKey(slug)}.json`),
-  ]);
-  const candidate = shard?.[slug];
-  const game = candidate && canEmbedGame(candidate) ? candidate : null;
-  if (!game) {
-    const page = await readCatalogPage("all", 2);
-    return { game: null, related: (page?.items ?? []).slice(0, 6), total: manifest.total };
-  }
-
-  const categoryPage = await readCatalogPage(categoryCollection(game.category), 1);
-  const feedPage = categoryPage && categoryPage.totalPages > 1
-    ? await readCatalogPage(categoryCollection(game.category), 2)
-    : null;
-  const related = [...(feedPage?.items ?? []), ...(categoryPage?.items ?? [])]
-    .filter((item, index, items) => item.slug !== slug && items.findIndex((other) => other.slug === item.slug) === index)
-    .slice(0, 6);
-  if (related.length < 6) {
-    const firstPage = await readCatalogPage("all", 2);
-    for (const item of firstPage?.items ?? []) {
-      if (item.slug !== slug && !related.some((existing) => existing.slug === item.slug)) {
-        related.push(item);
-      }
-      if (related.length === 6) break;
-    }
-  }
-
-  return { game, related, total: manifest.total };
-}
+export const { readCatalogPage, readCatalogManifest, readGamePage } = createCatalogReader(readStaticJson);
