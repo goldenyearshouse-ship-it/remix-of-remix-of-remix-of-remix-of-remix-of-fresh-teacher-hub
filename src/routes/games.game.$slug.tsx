@@ -27,7 +27,6 @@ import { getGameFrameUrl, GAME_FRAME_SANDBOX } from "@/lib/games/game-embed";
 import type { CatalogGameSummary } from "@/lib/games/catalog-shared";
 import { GameCard } from "@/components/games/game-card";
 import { recordRecentGame } from "@/lib/games/recent-games";
-import "@/styles/games/player.css";
 
 export const Route = createFileRoute("/games/game/$slug")({
   staticData: { sitemap: false },

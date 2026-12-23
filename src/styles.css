@@ -7,6 +7,9 @@
 @import "./styles/radio.css";
 @import "./styles/live-tv.css";
 @import "./styles/video-dock.css";
+@import "./styles/games/catalog.css";
+@import "./styles/games/restoration.css";
+@import "./styles/games/player.css";
 @import "./styles/games/section.css";
 
 @custom-variant dark (&:is(.dark *));

@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import "@/styles/games/player.css";
 import { removeRecentGame, useRecentGames } from "@/lib/games/recent-games";
 import { RecentGameCard } from "@/components/games/recent-game-card";
 import { ClearHistoryButton } from "@/components/games/clear-history-button";

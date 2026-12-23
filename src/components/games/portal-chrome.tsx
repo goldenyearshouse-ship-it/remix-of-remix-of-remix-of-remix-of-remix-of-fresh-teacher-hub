@@ -4,8 +4,6 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Baby, Bot, Box, Car, Compass, Crosshair, Gamepad2, Gem, Globe, Goal, Heart, Joystick, MousePointerClick, PersonStanding, Rocket, Users, Utensils, Gift, History, Home, Menu, Moon, Puzzle, Search, Shuffle, Snowflake, Sparkles, Sun, Trophy, X, Zap } from "lucide-react";
 import { catalogManifestQueryOptions, catalogPageQueryOptions } from "@/lib/games/catalog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import "@/styles/games/catalog.css";
-import "@/styles/games/restoration.css";
 
 const categoryIcons: Record<string, typeof Gamepad2> = {
   puzzle: Puzzle, arcade: Joystick, hypercasual: Sparkles, girls: Heart,

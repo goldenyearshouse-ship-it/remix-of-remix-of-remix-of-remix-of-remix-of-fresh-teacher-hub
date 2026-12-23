@@ -1,5 +1,6 @@
 /*
- * Fresh Games inside the shared app. The imported portal styles live beside this file;
+ * Fresh Games inside the shared app. The imported portal styles live beside this file and load
+ * from src/styles.css, because section layouts switch off every other local stylesheet;
  * this one only carries the imported project's design tokens (scoped to the section, so
  * its dialogs and drawer look as they did) and keeps its fixed parts clear of the tab bar.
  */

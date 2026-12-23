@@ -3,7 +3,6 @@ import { createFileRoute, Link, Outlet, useRouter, type ErrorComponentProps } fr
 import { PortalChrome } from "@/components/games/portal-chrome";
 import { catalogManifestQueryOptions, catalogPageQueryOptions } from "@/lib/games/catalog";
 import { useIsolateFromLibraryStyles } from "@/lib/isolate-library-styles";
-import "@/styles/games/player.css";
 
 const title = "Play Free Online Games 🕹️ Fresh Games";
 const description = "🎮 Play thousands of free online games at Fresh Games: arcade games, puzzle games, action games, sports games, shooting games, and more in your browser!";
