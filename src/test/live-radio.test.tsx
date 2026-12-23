@@ -2,7 +2,7 @@ import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render } from '@testing-library/react';
 import { MusicPlayerProvider, useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { playbackFeatures } from '@/lib/music/playback-policy';
-import { countryStationCounts, filterStations, heroStations, liveStations, loadRadioCatalog, radioCatalogMetadata, radioCountries, ugandaStations } from '@/lib/music/live-stations';
+import { countryStationCounts, filterStations, heroStations, localFeaturedStations, liveStations, loadRadioCatalog, radioCatalogMetadata, radioCountries, ugandaStations } from '@/lib/music/live-stations';
 import type { MusicTrack } from '@/lib/music/types';
 import { buildRadioSnapshot, type DirectoryStation } from '../../scripts/radio-catalog';
 
@@ -47,11 +47,17 @@ describe('live radio playback policy', () => {
     const international = all.filter(track => track.id.startsWith('rb-'));
     expect(new Set(international.map(track => `${track.station?.countryCode}:${track.audioUrl.replace(/\/$/, '')}`)).size).toBe(international.length);
   });
-  for (const region of ['Central', 'Eastern', 'Northern', 'Western']) {
-    it(`shows exactly one ${region} station in the slideshow`, () => {
-      expect(heroStations.filter(track => track.station?.region === region)).toHaveLength(1);
-    });
-  }
+  it('starts the slideshow with CBS Emmanduso followed by Galaxy and removes Radio Pacis', () => {
+    expect(heroStations.slice(0, 2).map(track => track.id)).toEqual(['cbs-emmanduso', 'galaxy-fm']);
+    expect(heroStations.map(track => track.id)).not.toContain('radio-pacis');
+    expect(heroStations).toHaveLength(4);
+  });
+  it('keeps the local shelf bounded and exclusively Ugandan with both leading favorites', () => {
+    expect(localFeaturedStations).toHaveLength(16);
+    expect(localFeaturedStations.every(track => track.station?.countryCode === 'UG')).toBe(true);
+    expect(localFeaturedStations.slice(0, 2).map(track => track.id)).toEqual(['cbs-emmanduso', 'galaxy-fm']);
+    expect(new Set(localFeaturedStations.map(track => track.id)).size).toBe(16);
+  });
   for (const feature of ['seek', 'download', 'queue', 'shuffle', 'repeat', 'speed', 'skip'] as const) {
     it(`removes music-specific ${feature} for radio only`, () => {
       expect(playbackFeatures(station)[feature]).toBe(false);

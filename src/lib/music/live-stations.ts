@@ -49,12 +49,11 @@ countryStationCounts.set('Uganda', ugandaStations.length);
 const featuredIds = ['galaxy-fm', 'radio-simba', 'crooze-fm', 'capital-fm', 'bukedde-fm', 'kfm', 'radio-maria', 'pearl-fm', 'nbs-fm', 'baba-fm', 'busoga-one-fm', 'radio-pacis'];
 export const featuredStations = featuredIds.flatMap(id => liveStations.filter(s => s.id === id));
 
-// Keep the slideshow region-balanced without changing the featured station shelf.
-export const heroStations = stationRegions.flatMap(region => {
-  const station = featuredStations.find(track => track.station?.region === region)
-    ?? liveStations.find(track => track.station?.region === region);
-  return station ? [station] : [];
-});
+// Lead with Uganda's requested favorites; keep the other regional highlights.
+const heroIds = ['cbs-emmanduso', 'galaxy-fm', 'baba-fm', 'crooze-fm'];
+export const heroStations = heroIds.flatMap(id => ugandaStations.filter(station => station.id === id));
+// A bounded homepage preview; the Uganda directory contains every local station.
+export const localFeaturedStations = [...heroStations, ...ugandaStations.filter(station => !heroIds.includes(station.id))].slice(0, 16);
 
 const haystacks = new WeakMap<MusicTrack, string>();
 function haystack(s: MusicTrack) {

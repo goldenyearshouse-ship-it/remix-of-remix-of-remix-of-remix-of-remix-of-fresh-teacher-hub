@@ -3,7 +3,7 @@ import { Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useImageSources } from '@/hooks/use-image-sources';
 import { cloudflareAssetUrl, withCloudflareImages } from '@/lib/cloudflare-media';
-import { featuredStations, liveStations, radioCatalogMetadata, type StationShelfGroup } from '@/lib/music/live-stations';
+import { featuredStations, liveStations, localFeaturedStations, ugandaStations, radioCatalogMetadata, type StationShelfGroup } from '@/lib/music/live-stations';
 import type { MusicTrack } from '@/lib/music/types';
 import { openFullPlayer, useMusicPlayer } from './MusicPlayerProvider';
 import { EqualizerBars } from './EqualizerBars';
@@ -35,6 +35,12 @@ export function StationCards({ stations = liveStations, variant = 'grid' }: { st
     </article>;
   });
   return variant === 'row' ? <>{cards}</> : <div className="home-discovery-grid live-station-grid">{cards}</div>;
+}
+
+export function LocalRadioShelf() {
+  return <HomeShelf title="Local radios" eyebrow="The voices of Uganda" seeAll={<Link to="/radio/live" preload={false} search={{ country: 'Uganda' }} className="see-all-link">All {ugandaStations.length.toLocaleString('en')} local stations</Link>}>
+    <StationCards stations={localFeaturedStations} variant="row" />
+  </HomeShelf>;
 }
 
 export function LiveRadioShelf() {

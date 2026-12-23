@@ -38,3 +38,10 @@
 - [x] Test every new HTTPS stream for a real audio response; exclude HTTP-only, duplicate and unavailable listings.
 - [x] Add 204 verified stations, including CBS Emmanduso and CBS Ey'Obujjajja, with their listed locations, frequencies and artwork.
 - [x] Update catalog tests and verify Uganda filtering, station search, details and CBS playback on desktop and phone.
+
+# Radio homepage update
+
+- [x] Put CBS Emmanduso first and Galaxy second in the carousel, removing Radio Pacis.
+- [x] Add Local radios before Live radios, with Ugandan stations and a link to the full local directory.
+- [x] Verify desktop, phone and current preview size, including real CBS carousel playback; all 40 focused tests pass.
+- [x] Run the full suite: 920 pass, 4 skipped; only the already-listed Fresh TV static education export test fails.
