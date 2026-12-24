@@ -50,7 +50,7 @@ jobs:
           node-version: 22
 
       - name: Install the WebP encoder
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends webp
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends webp imagemagick
 
       - uses: oven-sh/setup-bun@v2
         with:
