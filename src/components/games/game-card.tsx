@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Gamepad2 } from "lucide-react";
 
 import { coverFillsCard, type CatalogGameSummary } from "@/lib/games/catalog-shared";
+import { useGameCover } from "@/lib/games/game-cover";
 import { useNearViewport } from "@/lib/games/near-viewport";
 
 // Cards this early in a list sit at the top of the screen, so their covers are requested
@@ -17,9 +17,9 @@ type GameCardProps = {
 };
 
 export function GameCard({ game, index, backdrop = false }: GameCardProps) {
-  const [imageFailed, setImageFailed] = useState(false);
+  const cover = useGameCover(game.thumbnail);
   const [imageRef, near] = useNearViewport<HTMLDivElement>(index < IMMEDIATE_CARDS);
-  const hasImage = Boolean(game.thumbnail) && !imageFailed;
+  const hasImage = Boolean(cover.src);
   // The blurred copy only shows around a cover that does not fill its card; drawing it
   // behind every card makes scrolling stutter on low-cost phones.
   const showBackdrop = backdrop || !coverFillsCard(game.thumbnail);
@@ -38,26 +38,26 @@ export function GameCard({ game, index, backdrop = false }: GameCardProps) {
             {showBackdrop && (
               <img
                 className="portal-game-card-backdrop"
-                src={game.thumbnail ?? undefined}
+                src={cover.src}
                 alt=""
                 aria-hidden="true"
                 width={512}
                 height={384}
                 loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
-                onError={() => setImageFailed(true)}
+                onError={cover.onError}
               />
             )}
             <img
               className="portal-game-card-foreground"
-              src={game.thumbnail ?? undefined}
+              src={cover.src}
               alt={game.title}
               width={512}
               height={384}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "auto"}
               decoding="async"
-              onError={() => setImageFailed(true)}
+              onError={cover.onError}
             />
           </>
         ) : (

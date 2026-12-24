@@ -1,0 +1,88 @@
+name: Generate Fresh Games Covers
+
+# Started by hand: Actions tab -> this workflow -> "Run workflow".
+# Reads each game's cover from the games provider, shrinks it to a small WebP
+# picture and writes games/covers/<cover id>.webp into the existing thumbnails
+# bucket. Covers already stored are skipped, so a stopped or repeated run
+# continues where it stopped. Nothing is deleted and the app is not deployed.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "How many covers to work through (0 = all; use 20 for a first test)"
+        required: false
+        default: "20"
+      dry_run:
+        description: "Fetch and compress the covers without uploading them (needs no secrets)"
+        type: boolean
+        default: true
+      overwrite:
+        description: "Make a cover again even when it is already in the bucket"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: generate-game-covers
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: covers ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/4", "2/4", "3/4", "4/4"]
+    defaults:
+      run:
+        working-directory: scripts/r2-migration
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install the WebP encoder
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends webp
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install the R2 upload library
+        run: bun install
+
+      - name: Generate and upload game covers
+        env:
+          # Keep the original bucket account unless this repository overrides it.
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || vars.R2_ACCOUNT_ID || 'e4ba93e271c09f884cdba8b98d7e1060' }}
+          # The key ID and the secret must come from the same Cloudflare token.
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID || vars.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: thumbnails
+          R2_PUBLIC_BASE_URL: https://pub-7b75faf17883423fb426cb533f205a42.r2.dev
+          SHARD: ${{ matrix.shard }}
+          LIMIT: ${{ inputs.limit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          OVERWRITE: ${{ inputs.overwrite }}
+          CONCURRENCY: 8
+          FETCH_TIMEOUT_MS: 20000
+          FETCH_ATTEMPTS: 3
+          WIDTH: 320
+          QUALITY: 72
+        run: node generate-game-covers.mjs
+
+      - name: Save the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-covers-${{ strategy.job-index }}
+          path: scripts/r2-migration/reports/
+          if-no-files-found: ignore

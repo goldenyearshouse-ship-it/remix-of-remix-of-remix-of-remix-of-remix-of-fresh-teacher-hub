@@ -1,3 +1,4 @@
+import { GameCover } from "@/components/games/game-cover";
 import { useEffect, useRef, useState } from "react";
 import {
   createFileRoute,
@@ -117,7 +118,7 @@ function GamePage({ game, related }: { game: Game; related: CatalogGameSummary[]
           <button type="button" className="game-player-exit-fullscreen" onClick={() => void fullscreen()}>Exit fullscreen</button>
           {frameUrl && !started ? (
             <div className="game-player-poster">
-              {game.thumbnail && <img src={game.thumbnail} alt="" width="640" height="480" fetchPriority="high" />}
+              <GameCover thumbnail={game.thumbnail} width="640" height="480" fetchPriority="high" />
               <div className="game-player-poster-shade" />
               <div className="game-player-poster-content">
                 <h2>{game.title}</h2>
@@ -147,11 +148,14 @@ function GamePage({ game, related }: { game: Game; related: CatalogGameSummary[]
             </>
           ) : (
             <div className="game-player-poster">
-              {game.thumbnail ? (
-                <img src={game.thumbnail} alt={`${game.title} cover`} width="640" height="480" fetchPriority="high" />
-              ) : (
-                <Gamepad2 className="game-player-placeholder-icon" size={76} aria-hidden="true" />
-              )}
+              <GameCover
+                thumbnail={game.thumbnail}
+                alt={`${game.title} cover`}
+                width="640"
+                height="480"
+                fetchPriority="high"
+                fallback={<Gamepad2 className="game-player-placeholder-icon" size={76} aria-hidden="true" />}
+              />
               <div className="game-player-poster-shade" />
               <div className="game-player-poster-content">
                 <h2>This game is unavailable</h2>
@@ -210,7 +214,7 @@ function GamePage({ game, related }: { game: Game; related: CatalogGameSummary[]
             {related.map((item) => (
               <Link key={item.slug} to="/games/game/$slug" params={{ slug: item.slug }} className="game-player-card">
                 <div className="game-player-card-image">
-                  {item.thumbnail && <img src={item.thumbnail} alt={item.title} width="320" height="240" loading="lazy" />}
+                  <GameCover thumbnail={item.thumbnail} alt={item.title} width="320" height="240" loading="lazy" />
                 </div>
                 <strong>{item.title}</strong>
                 <span>{item.category}</span>
