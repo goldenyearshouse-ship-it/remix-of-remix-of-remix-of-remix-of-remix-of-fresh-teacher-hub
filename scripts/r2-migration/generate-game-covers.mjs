@@ -83,17 +83,32 @@ export function isReadablePicture(body) {
 /** Scales a cover to the card width and compresses it with libwebp. */
 export async function compressCover(picture, { width = WIDTH, quality = QUALITY } = {}) {
   const folder = await mkdtemp(path.join(tmpdir(), "game-cover-"));
+  const encode = (source, output) =>
+    execFileAsync(
+      "cwebp",
+      ["-quiet", "-q", String(quality), "-resize", String(width), "0", "-mt", source, "-o", output],
+      { timeout: 30_000, maxBuffer: 1024 * 1024 },
+    );
   try {
     const input = path.join(folder, "source");
     const output = path.join(folder, "cover.webp");
     await writeFile(input, picture);
-    await execFileAsync(
-      "cwebp",
-      ["-quiet", "-q", String(quality), "-resize", String(width), "0", "-mt", input, "-o", output],
-      { timeout: 30_000, maxBuffer: 1024 * 1024 },
-    ).catch((error) => {
-      throw new RenderError(`WebP compression failed: ${error.message.split("\n")[0]}`);
-    });
+    try {
+      await encode(input, output);
+    } catch {
+      // Some provider JPEGs are CMYK, which cwebp cannot read directly.
+      const rgbPng = path.join(folder, "source-rgb.png");
+      await execFileAsync(
+        "convert",
+        [input, "-auto-orient", "-colorspace", "sRGB", "-strip", "-resize", `${width}x>`, rgbPng],
+        { timeout: 30_000, maxBuffer: 1024 * 1024 },
+      ).catch((error) => {
+        throw new RenderError(`Color conversion failed: ${error.message.split("\n")[0]}`);
+      });
+      await encode(rgbPng, output).catch((error) => {
+        throw new RenderError(`WebP compression failed: ${error.message.split("\n")[0]}`);
+      });
+    }
     const image = await readFile(output);
     if (!isReadablePicture(image) || image.subarray(0, 4).toString("latin1") !== "RIFF") {
       throw new RenderError("encoder did not produce a valid WebP image");
