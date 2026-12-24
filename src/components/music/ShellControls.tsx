@@ -1,4 +1,4 @@
-import { readSectionTheme, syncSectionTheme } from '@/lib/theme';
+import { applySectionTheme, readSectionTheme, syncSectionTheme } from '@/lib/theme';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -14,8 +14,7 @@ export function ThemeToggle() {
   const toggle = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
-    syncSectionTheme('radio', next);
-    try { localStorage.setItem('ugatunes-theme', next); } catch { /* Optional preference persistence. */ }
+    applySectionTheme('radio', next);
   };
   const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
   return <Button variant="ghost" size="icon" className="library-install-control library-theme-control" onClick={toggle} aria-label={label} title={label}>

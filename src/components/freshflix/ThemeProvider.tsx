@@ -1,9 +1,9 @@
-import { readSectionTheme, syncSectionTheme } from '@/lib/theme';
+import { THEME_KEY, applySectionTheme, readSectionTheme, syncSectionTheme } from '@/lib/theme';
 import { createContext, useContext, useLayoutEffect, useState, type ReactNode } from "react";
 
 type Theme = "light" | "dark";
 const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void } | null>(null);
-const storageKey = "freshflix-theme";
+const storageKey = THEME_KEY;
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
@@ -24,8 +24,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
-    syncSectionTheme('television', next);
-    try { localStorage.setItem(storageKey, next); } catch { /* Storage is optional. */ }
+    applySectionTheme('television', next);
   };
 
   return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;

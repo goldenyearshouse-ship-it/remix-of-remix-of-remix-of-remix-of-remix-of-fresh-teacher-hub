@@ -9,6 +9,8 @@ import { WoodenTopBar } from "@/components/navigation/wooden-top-bar";
 import { BrandSlogan } from "@/components/shared/brand-slogan";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
+import { SearchShortcut, useSearchShortcut } from "@/components/navigation/search-shortcut";
+import { applySectionTheme, readSectionTheme, syncSectionTheme } from "@/lib/theme";
 
 const categoryIcons: Record<string, typeof Gamepad2> = {
   puzzle: Puzzle, arcade: Joystick, hypercasual: Sparkles, girls: Heart,
@@ -29,6 +31,7 @@ export function PortalChrome({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const shortcut = useSearchShortcut(() => setSearchOpen(true));
   const searchInput = useRef<HTMLInputElement>(null);
   const searchTrigger = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (searchOpen) searchInput.current?.focus(); }, [searchOpen]);
@@ -36,14 +39,10 @@ export function PortalChrome({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("fresh-games-theme");
-    setTheme(stored === "dark" || stored === "light" ? stored : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const initial = readSectionTheme("games");
+    setTheme(initial);
+    syncSectionTheme("games", initial);
   }, []);
-  useEffect(() => {
-    if (!theme) return;
-    document.documentElement.dataset["theme"] = theme;
-    window.localStorage.setItem("fresh-games-theme", theme);
-  }, [theme]);
   useEffect(() => {
     if (window.localStorage.getItem("fresh-games-sidebar") === "hidden") setSidebarOpen(false);
   }, []);
@@ -84,8 +83,8 @@ export function PortalChrome({ children }: { children: ReactNode }) {
       </Sheet>
     </>} brand={<Link to="/games" className="library-brand" aria-label="Fresh Games home"><span>FRESH GAMES</span><BrandSlogan className="library-brand-caption" /></Link>}
       actions={<>
-        <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search games" title="Search games" aria-expanded={searchOpen} aria-controls="games-header-search" disabled={!hydrated} onClick={() => setSearchOpen(value => !value)}><Search /></Button>
-        <Button variant="source" size="source" className="library-install-control library-theme-control" aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} disabled={!hydrated} onClick={() => setTheme(value => value === "dark" ? "light" : "dark")}><span aria-hidden="true">{theme === "dark" ? '🌚' : '🌞'}</span></Button>
+        <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search games" aria-keyshortcuts="Control+K Meta+K /" title={`Search games (${shortcut})`} aria-expanded={searchOpen} aria-controls="games-header-search" disabled={!hydrated} onClick={() => setSearchOpen(value => !value)}><Search /><SearchShortcut label={shortcut} /></Button>
+        <Button variant="source" size="source" className="library-install-control library-theme-control" aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} disabled={!hydrated} onClick={() => { const next = theme === "dark" ? "light" : "dark"; applySectionTheme("games", next); setTheme(next); }}><span aria-hidden="true">{theme === "dark" ? '🌚' : '🌞'}</span></Button>
         {searchOpen && <form id="games-header-search" className="games-header-search" role="search" onSubmit={event => event.preventDefault()} onKeyDown={event => { if (event.key === "Escape") closeSearch(); }}>
           <Search size={18} aria-hidden="true" />
           <input ref={searchInput} type="search" aria-label="Search all games" placeholder="Search games" value={query} autoComplete="off" onChange={event => void navigate({ to: "/games", search: event.target.value ? { q: event.target.value } : {}, replace: true, resetScroll: false })} />

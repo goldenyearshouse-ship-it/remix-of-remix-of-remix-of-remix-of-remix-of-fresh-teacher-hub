@@ -1,7 +1,7 @@
-import { useEffect } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { Button } from "@/components/freshflix/ui/button";
+import { SearchShortcut, useSearchShortcut } from "@/components/navigation/search-shortcut";
 
 /** All entry points share the dedicated search page; no parallel popup search. */
 export function QuickSearch() {
@@ -16,29 +16,20 @@ export function QuickSearch() {
     void navigate({ to: "/freshflix/search", search: { q: "" } });
   };
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      const typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-      const shortcut = (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === "k";
-      if (!shortcut && (event.key !== "/" || typing || event.metaKey || event.ctrlKey || event.altKey)) return;
-      event.preventDefault();
-      openSearch();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [navigate, onSearchPage]);
+  const shortcut = useSearchShortcut(openSearch);
 
   return (
     <Button
       type="button"
       variant="ghost"
       aria-label="Search Fresh TV"
+      title={`Search Fresh TV (${shortcut})`}
       aria-keyshortcuts="Meta+K Control+K /"
       className="library-icon-control library-search-control"
       onClick={openSearch}
     >
       <Search aria-hidden="true" />
+      <SearchShortcut label={shortcut} />
     </Button>
   );
 }

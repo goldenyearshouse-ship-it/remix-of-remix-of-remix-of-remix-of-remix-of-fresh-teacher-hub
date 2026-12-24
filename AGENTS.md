@@ -58,7 +58,7 @@ use the editor.
 - Render the phone bookcase from the grouped shelf rows in src/data/homepage-shelves.ts, centred, and balanced wide shelves of up to six books from the same ordered catalog, switching with CSS at 600px; one catalog keeps class order identical in both.
 - Keep document recency in the shared document-order helper and tag newly merged catalog additions with a relative library batch; older catalogs lack upload dates, so never infer dates from titles or provider URLs.
 - Store document sort selection in URL search state and preserve it through search/detail navigation, so order survives refresh and return.
-- Share top-bar presentation through WoodenTopBar slots while each section owns its menu, search and theme state; this prevents cross-catalog interactions.
+- Share top-bar presentation through WoodenTopBar slots; menus and search stay section-owned, while all theme controls use src/lib/theme.ts and one preference to preserve navigation continuity.
 - Initialize the library menu closed and close it on navigation or viewport-mode changes; opening must be a deliberate menu-button action.
 - Keep the document proxy read-only and allow-listed by host and path (src/lib/test-document-proxy.ts), re-checking every redirect; it must never become an open proxy.
 - When merging another copy of this app, keep this project's package.json, lockfile, src/start.ts, GitHub Pages scripts/workflow and local public/site-assets files, and leave out the other project's backend files and .env; its unused backend and foreign asset pointers do not belong here.
@@ -82,5 +82,5 @@ use the editor.
 - Fresh Games is the fourth app section, mounted under /games (src/routes/games*.tsx, src/components/games, src/lib/games, src/styles/games) with its public files under public/fresh-games; namespacing keeps its routes, catalog data and fonts from colliding with the Library's.
 - Game catalog reads go through createCatalogReader (src/lib/games/catalog-reader.ts): server functions read the files through the asset binding, and github.io builds read the same files from the browser, since Pages has no server.
 - Section stylesheets load from src/styles.css, and Fresh Games' design tokens are scoped to html[data-app="games"]; section layouts switch off every other local stylesheet, so a stylesheet imported from a component would be muted.
-- Fresh Games keeps its own data-theme switch and never takes the shared dark class (src/lib/theme.ts), so its imported look does not depend on another section's theme choice.
+- Fresh Games maps the shared preference to data-theme and never takes the shared dark class (src/lib/theme.ts), preserving its imported palette while honoring the app-wide choice.
 

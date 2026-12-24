@@ -27,7 +27,6 @@ import { adsenseBootstrap } from '@/lib/adsense';
 import { themeBootstrap, syncSectionTheme } from '@/lib/theme';
 import { RouteProgressBar } from '@/components/route-progress-bar';
 import { AppBottomNav, appSection } from '@/components/app-bottom-nav';
-import { useLocation } from '@tanstack/react-router';
 import { appIdentity } from '@/lib/pwa-identity';
 import { MusicPlayerProvider, GlobalMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
@@ -124,7 +123,7 @@ const staleChunkReloadScript = `(function(){var K='ft-chunk-reload';function r()
 
 function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
-  const section = useLocation({ select: location => appSection(location.pathname) });
+  const section = useImportedMatches({ select: matches => appSection(matches.at(-1)?.pathname ?? '/') });
   const entertainment = section === 'television';
   useLayoutEffect(() => { syncSectionTheme(section); }, [section]);
   return (
@@ -159,7 +158,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const section = useLocation({ select: location => appSection(location.pathname) });
+  // Match the page actually rendered, not the destination URL while it is loading.
+  const section = useImportedMatches({ select: matches => appSection(matches.at(-1)?.pathname ?? '/') });
   const entertainment = section === 'television';
   useLayoutEffect(() => { syncSectionTheme(section); }, [section]);
 

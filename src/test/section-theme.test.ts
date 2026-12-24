@@ -1,51 +1,51 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { resolveSectionTheme, syncSectionTheme, themeBootstrap } from '@/lib/theme';
-
-afterEach(() => { localStorage.clear(); window.history.replaceState({}, '', '/'); });
-describe('Section-specific theme rules', () => {
-  it('defaults the Library to light', () => { expect(resolveSectionTheme('library', null)).toBe('light'); });
-  it('defaults Fresh TV to dark', () => { expect(resolveSectionTheme('television', null)).toBe('dark'); });
-  it('defaults Fresh Radio to dark', () => { expect(resolveSectionTheme('radio', null)).toBe('dark'); });
-  it('honours each explicit toggle independently on navigation', () => {
-    localStorage.setItem('ft-theme', 'dark');
-    localStorage.setItem('freshflix-theme', 'light');
-    localStorage.setItem('ugatunes-theme', 'light');
-    window.history.replaceState({}, '', '/freshflix');
-    syncSectionTheme('television');
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { applySectionTheme, readSectionTheme, syncSectionTheme, themeBootstrap, type ThemeSection } from '@/lib/theme';
+const sections = [['library', '/'], ['television', '/freshflix'], ['radio', '/radio'], ['games', '/games']] as const;
+afterEach(() => { localStorage.clear(); window.history.replaceState({}, '', '/'); vi.restoreAllMocks(); });
+describe('App-wide theme', () => {
+  it.each(['light', 'dark'] as const)('carries an explicit %s choice through every section', theme => {
     window.history.replaceState({}, '', '/radio');
-    syncSectionTheme('radio');
-    expect(document.documentElement.classList.contains('radio-light')).toBe(true);
-    window.history.replaceState({}, '', '/');
-    syncSectionTheme('library');
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(document.documentElement.classList.contains('radio-light')).toBe(false);
+    applySectionTheme('radio', theme);
+    for (const [section, path] of sections) {
+      window.history.replaceState({}, '', path);
+      expect(readSectionTheme(section)).toBe(theme);
+      syncSectionTheme(section);
+      expect(document.documentElement.dataset['theme']).toBe(theme);
+      expect(document.documentElement.classList.contains('dark')).toBe(theme === 'dark' && section !== 'games');
+      expect(document.documentElement.classList.contains('radio-light')).toBe(theme === 'light' && section === 'radio');
+    }
+  });
+  it.each(sections)('lets %s change the shared preference', (section, path) => {
+    window.history.replaceState({}, '', path);
+    applySectionTheme(section, 'dark');
+    expect(localStorage.getItem('ft-theme')).toBe('dark');
+    for (const [other] of sections) expect(readSectionTheme(other)).toBe('dark');
+  });
+  it('ignores conflicting old section preferences', () => {
+    localStorage.setItem('ft-theme', 'light');
+    localStorage.setItem('freshflix-theme', 'dark');
+    localStorage.setItem('ugatunes-theme', 'dark');
+    localStorage.setItem('fresh-games-theme', 'dark');
+    for (const [section] of sections) expect(readSectionTheme(section)).toBe('light');
   });
   it('ignores retained outgoing section effects after navigation', () => {
+    localStorage.setItem('ft-theme', 'light');
     window.history.replaceState({}, '', '/');
     syncSectionTheme('library');
     syncSectionTheme('radio', 'dark');
-    syncSectionTheme('television', 'dark');
     expect(document.documentElement.classList.contains('dark')).toBe(false);
-    window.history.replaceState({}, '', '/freshflix');
-    syncSectionTheme('television');
-    syncSectionTheme('library', 'light');
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
-  it.each([['/', false], ['/freshflix', true], ['/freshflix/movie/1', true], ['/radio', true]])('sets the default before first paint at %s', (path, dark) => {
-    window.history.replaceState({}, '', path as string);
-    new Function(themeBootstrap)();
-    expect(document.documentElement.classList.contains('dark')).toBe(dark);
-  });
-  it('keeps the shared dark class off Fresh Games, whatever the other sections chose', () => {
+  it.each(sections)('applies the shared preference before first paint in %s', (_section, path) => {
     localStorage.setItem('ft-theme', 'dark');
-    window.history.replaceState({}, '', '/');
-    syncSectionTheme('library');
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    window.history.replaceState({}, '', '/games/game/tetris');
-    syncSectionTheme('library');
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    syncSectionTheme('games');
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    window.history.replaceState({}, '', path);
+    new Function(themeBootstrap)();
+    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(document.documentElement.classList.contains('dark')).toBe(path !== '/games');
+  });
+  it('uses the device setting for new visitors in every section', () => {
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
+    for (const [section] of sections) expect(readSectionTheme(section as ThemeSection)).toBe('dark');
+    new Function(themeBootstrap)();
+    expect(document.documentElement.dataset['theme']).toBe('dark');
   });
 });

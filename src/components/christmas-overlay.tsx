@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { getCelebration, type Celebration } from '@/lib/seasonal';
+import { christmasStringGeometry } from '@/lib/christmas-string';
 
 // Christmas artwork adapted from Init HTML's MIT-licensed Init Seasonal v1.0.0,
 // the decoration used by munowatch.com. Only lights, crystals and snowdots.
@@ -106,6 +107,8 @@ export function SeasonalOverlay() {
     let lightScale = 1;
     let lightSprites: ReturnType<typeof bulbSprite>[] = [];
     let wire: ReturnType<typeof decorationSprite> | null = null;
+    let wireWidth = 0;
+    let geometry = christmasStringGeometry(0, 1);
     let bulbs: { x: number; y: number; phase: number; speed: number }[] = [];
     const snowSprites = !eid && !reducedMotion ? [crystalSprite(), snowdotSprite()] : [];
     let flakes: { x: number; y: number; size: number; speed: number; phase: number; crystal: boolean; rotation: number; spin: number; alpha: number; swing: number }[] = [];
@@ -116,31 +119,7 @@ export function SeasonalOverlay() {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      if (!eid) {
-        lightScale = Math.max(0.6, Math.min(1, width / 1200));
-        const span = Math.max(220, Math.min(420, width / 4));
-        const wireY = (x: number) => 4 + 22 * lightScale * Math.sin(Math.PI * ((x % span) / span));
-        const wireCanvas = document.createElement('canvas');
-        wireCanvas.width = Math.ceil(width * ratio);
-        wireCanvas.height = Math.ceil((22 * lightScale + 40) * ratio);
-        const wireCtx = wireCanvas.getContext('2d');
-        if (wireCtx) {
-          wireCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
-          wireCtx.strokeStyle = 'rgba(40,50,40,0.85)';
-          wireCtx.lineWidth = 1.6;
-          wireCtx.beginPath();
-          for (let x = 0; x <= width; x += 4) {
-            if (x === 0) wireCtx.moveTo(x, wireY(x)); else wireCtx.lineTo(x, wireY(x));
-          }
-          wireCtx.stroke();
-        }
-        wire = { canvas: wireCanvas, width };
-        lightSprites = bulbColors.map(color => bulbSprite(color, lightScale));
-        bulbs = [];
-        for (let x = 23 * lightScale; x < width; x += 46 * lightScale) {
-          bulbs.push({ x, y: wireY(x) + 6 * lightScale, phase: Math.random() * Math.PI * 2, speed: 1.2 + Math.random() * 1.8 });
-        }
-      }
+      if (!eid) cacheWire(document.querySelector('.wooden-top-bar')?.getBoundingClientRect().width ?? width);
       const count = eid ? Math.min(32, Math.round(width / 30)) : Math.max(6, Math.round(56 * Math.max(0.35, Math.min(1, width * height / 1_296_000))));
       flakes = Array.from({ length: reducedMotion ? 0 : count }, () => ({
         x: Math.random() * width, y: Math.random() * height,
@@ -151,6 +130,35 @@ export function SeasonalOverlay() {
         alpha: 0.9 * (0.75 + Math.random() * 0.25), swing: 12 + Math.random() * 22,
       }));
       draw(0);
+    };
+    const cacheWire = (plankWidth: number) => {
+        wireWidth = plankWidth;
+        lightScale = Math.max(0.6, Math.min(1, plankWidth / 1200));
+        geometry = christmasStringGeometry(plankWidth, lightScale);
+        const wireY = geometry.y;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const wireCanvas = document.createElement('canvas');
+        wireCanvas.width = Math.ceil(plankWidth * ratio);
+        wireCanvas.height = Math.ceil((22 * lightScale + 40) * ratio);
+        const wireCtx = wireCanvas.getContext('2d');
+        if (wireCtx) {
+          wireCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          wireCtx.strokeStyle = 'rgba(40,50,40,0.85)';
+          wireCtx.lineWidth = 1.6;
+          wireCtx.beginPath();
+          wireCtx.moveTo(geometry.start, wireY(geometry.start));
+          for (let x = geometry.start + 2; x < geometry.end; x += 2) {
+            wireCtx.lineTo(x, wireY(x));
+          }
+          wireCtx.lineTo(geometry.end, wireY(geometry.end));
+          wireCtx.stroke();
+        }
+        wire = { canvas: wireCanvas, width: plankWidth };
+        lightSprites = bulbColors.map(color => bulbSprite(color, lightScale));
+        bulbs = [];
+        for (let x = geometry.start + 23 * lightScale; x < geometry.end; x += 46 * lightScale) {
+          bulbs.push({ x, y: wireY(x) + 6 * lightScale, phase: Math.random() * Math.PI * 2, speed: 1.2 + Math.random() * 1.8 });
+        }
     };
     const draw = (delta: number) => {
       ctx.clearRect(0, 0, width, height);
@@ -163,16 +171,16 @@ export function SeasonalOverlay() {
       if (barElement) {
         const bar = barElement.getBoundingClientRect();
         if (!eid && wire) {
+          if (Math.abs(wireWidth - bar.width) > 0.5) cacheWire(bar.width);
           // Lift the tie points onto the plank while keeping the rounded swags below it.
           // Sprites and wire are cached at resize, not redrawn for every frame.
           const wireTop = bar.bottom - 10 * lightScale;
           ctx.globalAlpha = 0.9;
-          ctx.drawImage(wire.canvas, bar.left, wireTop, width, 22 * lightScale + 40);
-          const span = Math.max(220, Math.min(420, width / 4));
+          ctx.drawImage(wire.canvas, bar.left, wireTop, bar.width, 22 * lightScale + 40);
           ctx.fillStyle = '#706454';
           ctx.strokeStyle = '#e2d3b8';
           ctx.lineWidth = 0.8;
-          for (let x = 0; x <= bar.width; x += span) {
+          for (const x of geometry.pins) {
             ctx.beginPath();
             ctx.arc(bar.left + x, wireTop + 4, 2 * lightScale, 0, Math.PI * 2);
             ctx.fill();

@@ -67,3 +67,11 @@
 - [x] Remove flipbook print page-selection menus and use the same PDF print flow.
 - [x] All 10 focused tests pass; desktop document and popup-flipbook buttons request native PDF printing without a submenu. Android-like Chromium exposes the PDF-viewer fallback; no canvas pages or blank popups.
 - [ ] Verify Android system printing and downloads on a physical phone (waits on the owner's installed app).
+
+# App-wide appearance adjustments
+
+- [ ] Pin Christmas light string to both plank edges at every screen width.
+- [ ] Show readable search shortcuts in all four sections and activate each section's own search.
+- [ ] Keep outgoing Radio styling and shell intact while destination pages load.
+- [ ] Share one theme preference across all sections without changing their distinct designs.
+- [ ] Verify focused tests, desktop and phone navigation, theme and shortcut behavior.

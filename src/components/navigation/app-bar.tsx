@@ -7,6 +7,7 @@ import { ThemeToggle } from './theme-toggle';
 import { QuickSearch } from './quick-search';
 import { preloadLibrarySearch } from '@/lib/library-search';
 import { WoodenTopBar } from './wooden-top-bar';
+import { SearchShortcut, useSearchShortcut } from './search-shortcut';
 
 interface AppBarProps {
   triggerRef: RefObject<HTMLButtonElement | null>;
@@ -20,9 +21,8 @@ interface AppBarProps {
 export const AppBar = memo(function AppBar({ triggerRef, menuExpanded, installOpen, onToggleMenu, onToggleInstall, onCloseInstall }: AppBarProps) {
   const [searchOpen, setSearchOpen] = useState(false);
   const searchTrigger = useRef<HTMLButtonElement>(null);
-  const [shortcut, setShortcut] = useState('Ctrl K');
+  const shortcut = useSearchShortcut(() => { onCloseInstall(); setSearchOpen(true); });
   const warmSearch = () => { void preloadLibrarySearch().catch(() => undefined); };
-  useEffect(() => { setShortcut(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'); }, []);
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (connection?.saveData) return;
@@ -34,23 +34,12 @@ export const AppBar = memo(function AppBar({ triggerRef, menuExpanded, installOp
     const id = window.setTimeout(warmSearch, 2000);
     return () => window.clearTimeout(id);
   }, []);
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      const target = event.target;
-      if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select, [role="dialog"]'))) return;
-      if ((event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) || (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey)) {
-        event.preventDefault(); setSearchOpen(true);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
   return <><WoodenTopBar menu={
     <Button ref={triggerRef} variant="source" size="source" className="library-icon-control" aria-label="Toggle class menu" aria-controls="library-navigation" aria-expanded={menuExpanded} onClick={onToggleMenu} title="Class menu"><Menu /></Button>
     } brand={
     <Button asChild variant="source" size="source" className="library-brand"><Link to="/"><span>FRESH TEACHER'S LIBRARY</span><BrandSlogan className="library-brand-caption" /></Link></Button>
     } actions={<>
-      <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search the library" aria-haspopup="dialog" aria-expanded={searchOpen} title={`Search the library (${shortcut})`} onPointerEnter={warmSearch} onFocus={warmSearch} onClick={() => { warmSearch(); onCloseInstall(); setSearchOpen(true); }}><Search /><kbd className="library-search-shortcut" aria-hidden="true">{shortcut}</kbd></Button>
+      <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search the library" aria-keyshortcuts="Control+K Meta+K /" aria-haspopup="dialog" aria-expanded={searchOpen} title={`Search the library (${shortcut})`} onPointerEnter={warmSearch} onFocus={warmSearch} onClick={() => { warmSearch(); onCloseInstall(); setSearchOpen(true); }}><Search /><SearchShortcut label={shortcut} /></Button>
       <ThemeToggle />
     </>} /><QuickSearch open={searchOpen} onOpenChange={setSearchOpen} triggerRef={searchTrigger} /></>;
 });

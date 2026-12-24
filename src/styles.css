@@ -232,6 +232,8 @@
   --font-handwriting: 'Caveat', 'Segoe Print', cursive;
   --updates-ink: oklch(0.24 0.04 45);
   --updates-ink-hover: oklch(0.39 0.10 35);
+  --search-shortcut-ink: oklch(0.22 0.025 45);
+  --search-shortcut-surface: oklch(0.96 0.025 80);
   --updates-wood-highlight: oklch(0.9 0.05 80 / 0.55);
   --updates-plank-shadow: 0 3px 2px oklch(0.2 0.03 45 / 0.25);
   --appbar-foreground: oklch(0.98 0 0);
@@ -774,8 +776,17 @@ a, button, [role="button"], summary, label { touch-action: manipulation; -webkit
 /* Quick search is portalled outside legacy page styles and the app-bar filter. */
 .qs-overlay { z-index: 3100; background: color-mix(in oklab, var(--foreground) 48%, transparent); }
 .qs-dialog { position: fixed; z-index: 3101; top: 12dvh; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; width: min(620px, calc(100vw - 32px)); max-height: 76dvh; overflow: hidden; background: var(--card); color: var(--foreground); border: 1px solid var(--input); border-radius: 8px; box-shadow: 0 18px 60px color-mix(in oklab, var(--foreground) 25%, transparent); font-family: var(--font-sans); font-size: 16px; letter-spacing: 0; }
-.library-search-shortcut { display: none; }
-@media (min-width: 768px) { .library-search-shortcut { display: block; position: absolute; top: calc(100% + 1px); font: 600 10px/1 ui-monospace, monospace; white-space: nowrap; color: var(--updates-ink); } }
+/* A self-contained badge stays readable over wood in every section and theme. */
+.wooden-top-bar .app-search-shortcut { display: none; }
+@media (min-width: 768px) {
+  .wooden-top-bar .library-search-control .app-search-shortcut {
+    display: block; position: absolute; top: calc(100% - 8px); left: 50%; transform: translateX(-50%);
+    font: 700 9px/1.2 ui-monospace, monospace; white-space: nowrap;
+    color: var(--search-shortcut-ink); background: var(--search-shortcut-surface);
+    padding: 2px 3px; border: 1px solid var(--search-shortcut-ink); border-radius: 3px;
+    box-shadow: none; text-shadow: none; letter-spacing: 0;
+  }
+}
 .qs-heading, .qs-form { flex-shrink: 0; }
 .qs-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 8px 20px; }
 .qs-dialog button { appearance: none; border: 0; background: transparent; cursor: pointer; font-family: inherit; }
@@ -923,7 +934,6 @@ html.dark .homepage-instruction { color: #fff; }
 html.dark .homepage-brand, html.dark .homepage-brand * { color: var(--foreground); }
 html.dark a.africaVotesChat { background: var(--card) !important; border: 1px solid var(--border); }
 
-html.dark .library-search-shortcut { color: var(--foreground); }
 
 /* ===== Fresh TV (Entertainment) — imported from the Fresh TV repository, scoped to its pages ===== */
 @theme inline {
