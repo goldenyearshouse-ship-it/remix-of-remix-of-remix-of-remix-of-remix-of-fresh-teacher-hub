@@ -97,14 +97,14 @@ export async function compressCover(picture, { width = WIDTH, quality = QUALITY 
       await encode(input, output);
     } catch {
       // Some provider JPEGs are CMYK, which cwebp cannot read directly.
-      const rgbPng = path.join(folder, "source-rgb.png");
-      await execFileAsync(
-        "convert",
-        [input, "-auto-orient", "-colorspace", "sRGB", "-strip", "-resize", `${width}x>`, rgbPng],
-        { timeout: 30_000, maxBuffer: 1024 * 1024 },
-      ).catch((error) => {
-        throw new RenderError(`Color conversion failed: ${error.message.split("\n")[0]}`);
-      });
+   const rgbPng = path.join(folder, "source-rgb.png");
+   await execFileAsync(
+     "sh",
+     ["-c", 'command -v magick >/dev/null && exec magick "$@" || exec convert "$@"', "--", input, "-auto-orient", "-colorspace", "sRGB", "-strip", "-resize", `${width}x>`, rgbPng],
+     { timeout: 30_000, maxBuffer: 1024 * 1024 },
+   ).catch((error) => {
+     throw new RenderError(`Color conversion failed: ${error.message.split("\n")[0]}`);
+   });
       await encode(rgbPng, output).catch((error) => {
         throw new RenderError(`WebP compression failed: ${error.message.split("\n")[0]}`);
       });
