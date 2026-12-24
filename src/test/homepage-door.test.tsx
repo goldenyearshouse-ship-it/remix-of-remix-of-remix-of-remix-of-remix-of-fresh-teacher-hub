@@ -2,12 +2,13 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Route } from '@/routes/index';
 import christmasSongUrl from '@/assets/xmasong.mp3?url';
+import { LibraryDoorAudio } from '@/components/library-door-audio';
 
 const Index = Route.options.component!;
 
 vi.mock('@tanstack/react-router', async importOriginal => {
   const original = await importOriginal<typeof import('@tanstack/react-router')>();
-  return { ...original, Link: ({ to, children }: { to: string; children: import('react').ReactNode }) => <a href={to}>{children}</a> };
+  return { ...original, Link: ({ params, children, 'aria-label': label }: { params: { _splat: string }; children: import('react').ReactNode; 'aria-label'?: string }) => <a href={`/${params._splat}`} aria-label={label}>{children}</a> };
 });
 
 afterEach(() => { cleanup(); sessionStorage.clear(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
@@ -16,7 +17,7 @@ function mountDoor() {
   vi.useFakeTimers();
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
-  const { container } = render(<Index />);
+  const { container } = render(<><LibraryDoorAudio /><Index /></>);
   const door = container.querySelector('.rope');
   const shelves = container.querySelector('.page-wrapper');
   if (!door || !shelves) throw new Error('Missing door or shelves');
@@ -24,6 +25,19 @@ function mountDoor() {
 }
 
 describe('Homepage door gestures', () => {
+  it('retains the same song and position when the homepage is replaced', () => {
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const view = render(<><LibraryDoorAudio /><Index /></>);
+    const audio = document.getElementById('audiocracker') as HTMLAudioElement;
+    fireEvent.click(view.container.querySelector('.rope')!);
+    audio.currentTime = 3;
+    view.rerender(<><LibraryDoorAudio /><div>Class page</div></>);
+    expect(document.getElementById('audiocracker')).toBe(audio);
+    expect(audio.currentTime).toBe(3);
+    expect(audio.play).toHaveBeenCalledTimes(1);
+    expect(audio).toHaveAttribute('preload', 'none');
+  });
   it.each([
     ['the first festive day', new Date(2026, 11, 18)],
     ['Christmas', new Date(2026, 11, 25)],
