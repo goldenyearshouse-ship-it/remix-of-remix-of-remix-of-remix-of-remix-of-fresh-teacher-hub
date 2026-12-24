@@ -59,3 +59,10 @@
 - [x] All 95 focused download tests pass; real PDF and MP3 downloads save successfully in desktop and Android-WebView-like Chromium, with valid contents and filenames.
 - [x] Run the full suite: 916 pass, 4 skipped; only the already-listed Fresh TV static education export test fails. Subsequent song attachment change passes its focused tests.
 - [ ] Confirm the native Android wrapper on a physical phone (waits on the owner's installed Android app); browser emulation cannot test its native DownloadManager.
+
+# Native document printing
+
+- [x] Replace canvas-page preparation and blank popups with native PDF printing and a direct PDF-viewer fallback.
+- [x] Remove flipbook print page-selection menus and use the same PDF print flow.
+- [x] All 10 focused tests pass; desktop document and popup-flipbook buttons request native PDF printing without a submenu. Android-like Chromium exposes the PDF-viewer fallback; no canvas pages or blank popups.
+- [ ] Verify Android system printing and downloads on a physical phone (waits on the owner's installed app).
